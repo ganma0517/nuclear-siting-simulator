@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七週｜媒體控制的動機、機制與組織</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf9f5'/%3E%3Crect x='6' y='7' width='20' height='3' fill='%23192a37'/%3E%3Crect x='6' y='14' width='13' height='3' fill='%23192a37'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23983c31'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#faf9f5;--white:#fff;--ink:#192a37;--sub:#435560;--blue:#32556f;
+--ice:#e8eff2;--ice2:#dae7ec;--rule:#a0b4bf;--red:#983c31;--rail:206px}
+*{box-sizing:border-box}
+html{color-scheme:light;scrollbar-color:var(--rule) var(--paper)}
+body{margin:0;background-color:var(--paper);color:var(--ink);caret-color:var(--blue);accent-color:var(--blue);
+font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16.5px;line-height:1.78;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.05'/%3E%3C/svg%3E")}
+h1,h2,h3,.pn,.k{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
+h1,h2{line-height:1.14;letter-spacing:-.028em;word-break:keep-all;text-wrap:pretty;font-feature-settings:"palt" 1;margin:0}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:1.2rem;line-height:1.4;margin:0 0 .4em}
+p{margin:.45em 0 1em}
+a{color:var(--blue);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.14em}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* 分頁面板是程式聚焦的落點，用細虛線提示即可，不要整塊紅框 */
+.panel:focus-visible{outline:1px dashed var(--rule);outline-offset:8px}
+::selection{background:var(--ice2)}
+li::marker{color:var(--blue)}
+.skip{position:absolute;left:1rem;top:-10rem;background:var(--white);padding:.5rem 1rem;z-index:9}
+.skip:focus{top:1rem}
+
+/* 刊頭：罫線帶，不置中 */
+.mast{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:baseline;gap:0 1.6rem;
+border-bottom:1px solid var(--ink);padding:1.15rem clamp(18px,3vw,40px) .9rem}
+.mast .course{margin:0;font-size:14px;letter-spacing:.14em;color:var(--sub)}
+.mast h1{font-size:clamp(21px,2.3vw,29px);letter-spacing:.02em}
+
+/* 版心：左縱欄＋右內文，刻意不對稱 */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:start;
+padding:0 clamp(18px,3vw,40px) 3.5rem}
+.rail{position:sticky;top:0;align-self:start;padding:1.5rem 1.4rem 1.5rem 0;border-right:1px solid var(--rule);
+display:flex;flex-direction:column;gap:.1rem}
+.rail [role="tablist"]{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.tab{display:grid;grid-template-columns:2.1rem 1fr;grid-template-areas:"k nm" ". sb";gap:0 .5rem;
+background:none;border:0;padding:.62rem .7rem;text-align:start;cursor:pointer;min-height:44px;color:var(--ink)}
+.tab:hover{background:var(--ice)}
+.tab .k{grid-area:k;font-size:1.15rem;color:var(--blue);line-height:1.1}
+.tab .nm{grid-area:nm;font-weight:700;letter-spacing:.06em}
+.tab .sb{grid-area:sb;font-size:12.5px;color:var(--sub);line-height:1.45}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.tab[aria-selected="true"] .k,.tab[aria-selected="true"] .sb{color:var(--ice2)}
+.railfoot{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.railfoot button{background:none;border:1px solid var(--rule);color:var(--blue);padding:.42rem .6rem;
+font-size:13.5px;cursor:pointer;min-height:44px;width:100%}
+.railfoot button:hover{background:var(--ice)}
+
+main{padding:1.5rem 0 0 clamp(20px,3.2vw,52px);min-width:0}
+.panel{max-width:72ch}
+#p-map{max-width:1060px}
+.panel[hidden]{display:none}
+.ph{display:grid;grid-template-columns:auto 1fr;gap:0 1.1rem;align-items:start;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:1.6rem}
+.ph .pn{grid-row:1/3;margin:0;font-size:2.6rem;line-height:.9;color:#7a8f9c}
+.ph .lede{margin:.4em 0 0;color:var(--sub);max-width:46ch}
+.here{grid-column:2;margin:.75rem 0 0;display:flex;align-items:center;gap:.42rem;font-size:12.5px;color:var(--sub)}
+.here span{letter-spacing:.14em;margin-inline-end:.3rem}
+.here i{inline-size:.52rem;block-size:.52rem;border:1px solid var(--rule);display:block}
+.here i.on{background:var(--red);border-color:var(--red)}
+.intro{color:var(--sub);border-left:1px solid var(--rule);padding-left:1rem;margin-bottom:1.6rem}
+
+/* 架構圖 */
+.mapwrap{margin:0 0 1.8rem;max-width:none;container-type:inline-size}
+#p-map .lede{max-width:62ch}
+.map{display:block;inline-size:100%;block-size:auto;font-family:"PingFang TC",sans-serif}
+.map .n{font-size:18px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.map .c{font-size:14px;fill:var(--sub);text-anchor:middle}
+.map .b{font-size:14px;letter-spacing:.16em;fill:var(--blue)}
+.map .f{text-anchor:middle}
+.map .e{fill:none;stroke:var(--blue);stroke-width:1.1}
+.map .e.d{stroke:var(--red);stroke-dasharray:5 4}
+.mapwrap figcaption{margin-top:.8rem;font-size:15px;color:var(--sub);max-width:62ch}
+.map-mobile{display:none}
+.map-mobile>*+*{margin-top:.7rem}
+.map-mobile article{padding:1rem .95rem;background:var(--ice);border-inline-start:3px solid var(--blue)}
+.map-mobile h3{margin:0;color:var(--ink)}
+.map-mobile .fine{margin:.25rem 0 .55rem}
+.map-mobile dl{margin:0}
+.map-mobile dl>div{padding:.55rem 0}
+.map-mobile dl>div+div{border-top:1px solid var(--rule)}
+.map-mobile dt{font-weight:700}
+.map-mobile dd{margin:.14rem 0 0;color:var(--sub)}
+.map-return{padding:.75rem .95rem;margin:0;border-inline-start:3px solid var(--red);background:var(--white)}
+@container (max-width:820px){
+  .mapwrap .map{display:none}
+  .map-mobile{display:block}
+}
+@media(max-width:820px){
+  .mapwrap .map{display:none}
+  .map-mobile{display:block}
+}
+
+/* 原有內容元件，改套日式色票 */
+.reading{display:grid;grid-template-columns:minmax(150px,.46fr) 1.54fr;gap:1.1rem;padding:1.1rem 0;
+border-top:1px solid var(--rule)}
+.reading p{margin:0 0 .5rem}
+.reading p:last-child{margin:0}
+.reading small,.fine{color:var(--sub);font-size:14px}
+.reading p>strong:first-child,.discussion>strong{color:var(--red)}
+.path{margin-top:1.3rem;border-top:1px solid var(--rule);padding-top:1.1rem}
+/* 緊接頁首的第一組不再畫線，否則與 .ph 的下緣線疊成雙線 */
+.ph+.path,.ph+.reading{border-top:0;margin-top:.2rem;padding-top:0}
+.path ol{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.path li{position:relative;background:var(--ice);padding:.68rem .8rem;min-height:62px;display:flex;
+align-items:center;line-height:1.5;font-size:15px}
+.path li+li::before{content:"";position:absolute;left:-1rem;top:50%;width:.42rem;height:.42rem;
+border-top:1.5px solid var(--blue);border-right:1.5px solid var(--blue);transform:translateY(-50%) rotate(45deg)}
+.path p{margin:0 0 .5em;font-size:15px;color:var(--sub)}
+.discussion{padding:.95rem 1.1rem;margin-top:1.4rem;border:1px solid var(--red);background:#fdf6f3}
+.seal{float:inline-start;margin:.05em .75rem .25rem 0;inline-size:1.9rem;block-size:1.9rem;display:grid;
+place-items:center;border:1.5px solid var(--red);color:var(--red);font-family:"Songti TC",serif;
+font-size:1.05rem;line-height:1;transform:rotate(-2.5deg)}
+.table-scroll{overflow-x:auto;margin:0 0 1.5rem}
+.table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0;font-size:15px}
+.table th,.table td{padding:.6rem;vertical-align:top;border-bottom:1px solid var(--rule);text-align:start;
+overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.table thead th{background:var(--ink);color:var(--white)}
+.table thead th:first-child{width:20%}
+.table tbody th{background:var(--ice)}
+.workspace{display:grid;grid-template-columns:1.02fr .98fr;gap:1.2rem;align-items:start}
+.workspace form{padding:18px 20px;background:var(--ice)}
+.case-feedback{padding:18px 20px;border:1px solid var(--blue);min-height:100%}
+.case-feedback h3{color:var(--blue)}
+.workspace select{display:block;width:100%;background:var(--white);border:1px solid var(--sub);padding:.46em;margin:.3em 0 .8em}
+summary{cursor:pointer;font-weight:700;color:var(--blue);padding:.3em 0;min-height:44px;list-style:none;
+display:flex;align-items:center;gap:.6em}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:0 0 auto;width:.4rem;height:.4rem;border-right:1.5px solid currentColor;
+border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+details[open]>summary::before{transform:rotate(45deg)}
+details{margin-top:1rem}
+details p{max-width:70ch}
+.research{margin-top:2rem;padding:clamp(16px,2.6vw,30px);background:var(--white);border:1px solid var(--rule)}
+.research h3{font-size:1.32rem;color:var(--red)}
+.research details>summary{color:var(--red)}
+.research p:last-child{margin-bottom:0}
+.org-figure{margin:0 0 1rem}
+.org-figure figcaption{font-weight:700;color:var(--blue);font-size:1.18rem;margin-bottom:.6rem}
+.org-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+.org-controls[hidden]{display:none}
+.org-controls button{background:var(--white);color:var(--blue);border:1px solid var(--rule);
+padding:.42rem .7rem;font-size:14px;cursor:pointer;min-height:44px}
+.org-controls button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.org-grid,.distinction{display:grid;gap:1rem}
+.org-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.org-lane{padding:.95rem;background:var(--white);border:1px solid var(--rule);min-width:0;overflow-wrap:anywhere}
+.org-lane[data-active="true"]{border-color:var(--ink);background:var(--ice)}
+.org-lane h3{color:var(--blue);font-size:1.18rem}
+.org-lane ol{padding:0;margin:.75rem 0;list-style:none}
+.org-lane li{display:grid;gap:.1rem;font-size:14.5px}
+.org-lane li>strong{display:block;color:var(--ink);line-height:1.45}
+.org-lane .edge-label{font-size:13px;color:var(--sub);margin:.45rem 0}
+.edge-label::before{content:"";display:inline-block;width:.38rem;height:.38rem;margin-inline-end:.5em;
+border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:translateY(-.14em) rotate(45deg)}
+.org-feedback{background:var(--ice);padding:.9rem 1.05rem;margin:.9rem 0}
+.org-feedback p{margin:.25rem 0 0}
+.org-cross{margin:.9rem auto;max-width:36rem;text-align:center}
+.org-cross h3{font-size:1.18rem;color:var(--blue)}
+.org-cross-parents{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.org-cross-parents p,.org-cross-child{margin:0;padding:.46rem;background:var(--white);border:1px solid var(--rule);font-weight:700}
+.org-cross-edge{display:block;margin:.3rem 0;color:var(--blue);font-size:13.5px}
+.org-cross-edge::after{content:"";display:block;width:.4rem;height:.4rem;margin:.28rem auto 0;
+border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg)}
+.distinction{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.6rem}
+.distinction article{border-top:1px solid var(--rule);padding-block:.7rem}
+.distinction p{margin-bottom:0}
+fieldset{border:0;border-top:1px solid var(--rule);margin:1.3rem 0 0;padding:0 0 .6rem;min-width:0}
+fieldset legend{padding:0 .4em 0 0;font-weight:700;margin-bottom:.4rem;max-width:100%}
+.choice{display:flex;gap:.65rem;align-items:flex-start;min-height:44px;padding:.3rem .2rem}
+input[type="radio"]{margin:.42rem 0 0;width:1rem;height:1rem;flex-shrink:0}
+.feedback{margin:.5rem 0 0;padding:.55rem .7rem;border:1px solid var(--blue);background:var(--white)}
+.feedback[data-result="wrong"]{border-color:var(--red);background:#fdf6f3}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1rem}
+.actions button{background:var(--ink);color:var(--white);border:1px solid var(--ink);padding:.46rem .9rem;
+font-weight:700;cursor:pointer;min-height:44px}
+.actions .secondary{background:none;color:var(--blue);border-color:var(--rule)}
+#score{font-weight:700;color:var(--blue);margin:0;font-variant-numeric:tabular-nums}
+textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;background:var(--white);border:1px solid var(--sub)}
+.transfer{margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.refs{grid-column:1/-1;border-top:1px solid var(--ink);margin-top:2.5rem;padding:1.4rem clamp(18px,3vw,40px) 2.5rem}
+.refs h3{font-size:1.1rem}
+.refs h4{font-size:.8rem;letter-spacing:.1em;color:var(--blue);margin:1.2rem 0 .5rem}
+.refs ol{padding-left:1.4rem}
+.refs li{margin:.42em 0;overflow-wrap:anywhere;font-size:14.5px}
+.refs>div{max-width:84ch}
+
+@media(max-width:1000px){
+  :root{--rail:0px}
+  .mast{grid-template-columns:1fr;gap:.35rem}
+  .shell{display:block}
+  .rail{position:static;display:block;border-right:0;border-bottom:1px solid var(--rule);padding:.7rem 0}
+  .rail [role="tablist"]{display:flex;flex-direction:row;flex-wrap:wrap;gap:.35rem}
+  .tab{display:flex;flex:1 0 15%;align-items:center;justify-content:center;gap:.35rem;min-width:0;text-align:center;padding:.45rem .25rem}
+  .tab .k{flex:none}
+  .tab .sb{display:none}
+  .railfoot{margin:.45rem 0 0;padding:0;border:0;display:flex;justify-content:flex-end}
+  .railfoot button{width:auto;white-space:nowrap}
+  main{padding:1.4rem 0 0}
+  .path ol,.org-grid,.distinction,.workspace,.reading{grid-template-columns:1fr;gap:.8rem}
+  .path li+li::before{left:.85rem;top:-.5rem;transform:rotate(135deg)}
+}
+@media(max-width:580px){
+  .mast,.shell{padding-inline:14px}
+  .mast{padding-top:.9rem;padding-bottom:.7rem}
+  .rail .tab{flex-basis:30%}
+  .ph{gap:0 .65rem;padding-bottom:.7rem;margin-bottom:1rem}
+  .ph .pn{font-size:2rem}
+  h1,h2{word-break:normal}
+  .map-mobile dd>.fine{display:block;margin-top:.12em}
+  .table{min-width:490px}
+  .workspace form,.case-feedback{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+@media print{
+  body{background-image:none}
+  .rail,.railfoot,.skip,.actions,.here{display:none}
+  .shell{display:block;padding:0}
+  main{padding:0}
+  .panel[hidden]{display:block}
+  .panel{max-width:none;break-before:page}
+  .mapwrap .map{display:block!important}
+  .map-mobile{display:none!important}
+  .table-scroll{overflow:visible}
+  .table{min-width:0}
+  .mast{border-color:#000}
+  .reading,.path,.org-lane,fieldset,.research,.mapwrap{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#p-theory">跳至講義正文</a>
+
+<header class="mast">
+  <p class="course">中國大陸問題研究　第七週</p>
+  <h1>媒體控制如何運作</h1>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="講義分頁">
+    <div role="tablist" aria-orientation="vertical" aria-label="講義分頁"><button id="t-map" class="tab" role="tab" type="button" aria-controls="p-map" aria-selected="false" tabindex="-1"><span class="k">〇</span><span class="nm">全圖</span><span class="sb">理論怎麼接起來</span></button><button id="t-theory" class="tab" role="tab" type="button" aria-controls="p-theory" aria-selected="false" tabindex="-1"><span class="k">一</span><span class="nm">動機</span><span class="sb">政權為什麼要控制</span></button><button id="t-effects" class="tab" role="tab" type="button" aria-controls="p-effects" aria-selected="false" tabindex="-1"><span class="k">二</span><span class="nm">機制</span><span class="sb">控制發生在哪一環</span></button><button id="t-institutions" class="tab" role="tab" type="button" aria-controls="p-institutions" aria-selected="false" tabindex="-1"><span class="k">三</span><span class="nm">組織</span><span class="sb">誰定方向、誰監管、誰執行</span></button><button id="t-compare" class="tab" role="tab" type="button" aria-controls="p-compare" aria-selected="false" tabindex="-1"><span class="k">四</span><span class="nm">案例</span><span class="sb">先比較現象，再判定機制</span></button><button id="t-quiz" class="tab" role="tab" type="button" aria-controls="p-quiz" aria-selected="false" tabindex="-1"><span class="k">五</span><span class="nm">測驗</span><span class="sb">從現象找出機制和證據</span></button></div>
+    <div class="railfoot"><button id="show-all" type="button" aria-pressed="false">一次顯示全部</button></div>
+  </nav>
+
+  <main>
+<section id="p-map" class="panel" role="tabpanel" aria-labelledby="t-map" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">〇</p><div><h2>全圖</h2><p class="lede">三個動機、四個機制、三種可觀察結果，以及一條回頭的訊號。</p></div><p class="here" aria-hidden="true"><span>這一頁是全圖</span></p></header>
+<figure class="mapwrap"><svg viewBox="0 0 1000 400" role="img" aria-labelledby="mapT mapD" class="map"><title id="mapT">媒體控制的理論架構圖</title><desc id="mapD">三個政權動機連到四個運作機制，四個機制連到三種可觀察結果；一條虛線表示公開討論回頭提供中央關於地方的訊號。</desc><defs><marker id="a" markerWidth="7" markerHeight="6" refX="6.4" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--blue)"/></marker></defs><text x="0" y="26" class="b">動機</text><text x="0" y="154" class="b">機制</text><text x="0" y="282" class="b">可觀察的結果</text><rect x="40" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="170.0" y="64" class="n">維持統治正當性</text><text x="170.0" y="84" class="c">Guriev 與 Treisman 2019</text><rect x="370" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="500.0" y="64" class="n">提高集體行動門檻</text><text x="500.0" y="84" class="c">King、Pan 與 Roberts 2013・2014</text><rect x="700" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="830.0" y="64" class="n">掌握地方問題</text><text x="830.0" y="84" class="c">Lorentzen 2014・Qin 等 2017</text><rect x="40" y="168" width="225" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="152.5" y="192" class="n">新聞准入與發布</text><text x="152.5" y="212" class="c">互聯網新聞信息服務管理規定</text><rect x="285" y="168" width="225" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="397.5" y="192" class="n">議題轉移</text><text x="397.5" y="212" class="c">King 等 2017</text><rect x="530" y="168" width="210" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="635.0" y="192" class="n">內容處置與摩擦</text><text x="635.0" y="212" class="c">Roberts 2018</text><rect x="760" y="168" width="200" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="860.0" y="192" class="n">監控與預期後果</text><text x="860.0" y="212" class="c">裴敏欣</text><rect x="150" y="296" width="240" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="270.0" y="326.0" class="n">能不能發布</text><rect x="410" y="296" width="230" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="525.0" y="326.0" class="n">找不找得到</text><rect x="660" y="296" width="240" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="780.0" y="326.0" class="n">敢不敢發言</text><path d="M170.0 102 V135.0 H152.5 V168" class="e" marker-end="url(#a)"/><path d="M170.0 102 V135.0 H367.5 V168" class="e" marker-end="url(#a)"/><path d="M500.0 102 V135.0 H607.0 V168" class="e" marker-end="url(#a)"/><path d="M500.0 102 V135.0 H860.0 V168" class="e" marker-end="url(#a)"/><path d="M830.0 102 V135.0 H663.0 V168" class="e" marker-end="url(#a)"/><path d="M152.5 230 V263.0 H270.0 V296" class="e" marker-end="url(#a)"/><path d="M397.5 230 V263.0 H499.0 V296" class="e" marker-end="url(#a)"/><path d="M635.0 230 V263.0 H551.0 V296" class="e" marker-end="url(#a)"/><path d="M860.0 230 V263.0 H780.0 V296" class="e" marker-end="url(#a)"/><path d="M525 346 V386 H975 V71 H960" class="e d" marker-end="url(#a)"/><text x="752" y="372" class="c f">公開討論回頭提供中央關於地方的訊號（Qin 等）</text></svg>
+  <div class="map-mobile">
+    <article>
+      <h3>維持統治正當性</h3><p class="fine">Guriev 與 Treisman 2019</p>
+      <dl>
+        <div><dt>新聞准入與發布</dt><dd>能不能發布。<span class="fine">《互聯網新聞信息服務管理規定》</span></dd></div>
+        <div><dt>議題轉移</dt><dd>找不找得到。<span class="fine">King 等 2017</span></dd></div>
+      </dl>
+    </article>
+    <article>
+      <h3>提高集體行動門檻</h3><p class="fine">King、Pan 與 Roberts 2013・2014</p>
+      <dl>
+        <div><dt>內容處置與摩擦</dt><dd>找不找得到。<span class="fine">Roberts 2018</span></dd></div>
+        <div><dt>監控與預期後果</dt><dd>敢不敢發言。<span class="fine">裴敏欣</span></dd></div>
+      </dl>
+    </article>
+    <article>
+      <h3>掌握地方問題</h3><p class="fine">Lorentzen 2014・Qin 等 2017</p>
+      <dl><div><dt>內容處置與摩擦</dt><dd>找不找得到。<span class="fine">Roberts 2018</span></dd></div></dl>
+    </article>
+    <p class="map-return">公開討論回頭提供中央關於地方的訊號（Qin 等）。</p>
+  </div>
+  <figcaption>箭頭是「可能的作用方向」，不是已證實的因果。要把一次處置歸因到特定機制，需要通知、處置說明或其他可交叉核對的紀錄。</figcaption>
+</figure>
+</section>
+<section id="p-theory" class="panel" role="tabpanel" aria-labelledby="t-theory" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">一</p><div><h2>動機</h2><p class="lede">政權為什麼要控制媒體。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p></header>
+<p class="intro">課綱以「數位極權主義」為題。Linz 的比較政體框架提醒我們，極權涉及意識形態、權力中心與政治動員等特徵。媒體管制是其中一項觀察線索，政體分類還須檢查其他制度特徵。<a href="https://doi.org/10.1515/9781685850043-004">Linz，《極權與威權政體》</a></p>
+
+  <article class="reading">
+    <div><h3>維持統治正當性</h3><small>Guriev 與 Treisman（2019）</small></div>
+    <div><p>如果民眾難以獨立查核施政表現，政權便更有空間透過新聞與宣傳塑造領導者有能力、政策有效的印象。這套「資訊型威權」理論解釋部分當代威權政權為何重視施政敘事與資訊管理。</p><p><strong>可觀察的線索。</strong> 對照官方報導與獨立紀錄，檢查哪些成果反覆被凸顯、哪些失誤長期缺席。<br><a href="https://doi.org/10.1257/jep.33.4.100">〈Informational Autocrats〉</a></p></div>
+  </article>
+  <article class="reading">
+    <div><h3>提高集體行動門檻</h3><small>King、Pan 與 Roberts（2013、2014）</small></div>
+    <div><p>公開訊息讓人知道有多少人遭遇相同問題，也讓人更容易預期別人會採取行動。研究團隊先比較中國社群貼文的刪除情形，再以隨機化發文實驗檢驗。研究中的審查較集中在具有集體行動潛力的內容，批評政府的強度本身較不足以解釋差異。</p><p><strong>可觀察的線索。</strong> 比較主題、時間與語氣相近的貼文，檢查集體行動訊號是否與較高的刪除機率並存。結論適用於研究涵蓋的時期與平台。<br><a href="https://doi.org/10.1017/S0003055413000014">2013 年觀察研究</a>　<a href="https://doi.org/10.1126/science.1251722">2014 年隨機化研究</a></p></div>
+  </article>
+  <article class="reading">
+    <div><h3>掌握地方問題</h3><small>Lorentzen（2014）<br>Qin、Strömberg 與 Wu（2017）</small></div>
+    <div><p>中央若只依靠地方官員呈報，可能很晚才知道弊案。Lorentzen 的策略性審查模型指出，政權可容許一部分揭弊以監督地方，同時控制可能形成全國性動員的資訊。Qin 等人分析中國社群資料，展示公開討論也能提供關於抗爭與腐敗的訊號。</p><p><strong>可觀察的線索。</strong> 追蹤特定地方問題是否先曝光、後進入督查或政策回應。若連一般陳情也遭壓縮，中央可能更難獲得真實的基層資訊。<br><a href="https://doi.org/10.1111/ajps.12065">〈China’s Strategic Censorship〉</a>　<a href="https://doi.org/10.1257/jep.31.1.117">〈Why Does China Allow Freer Social Media?〉</a></p></div>
+  </article>
+  <details><summary>延伸證據｜有審查，抗爭消息還會擴散嗎？</summary>
+    <p>Qin、Strömberg 與 Wu（2024）用 2006–2017 年中國城市追蹤資料分析社群連結和抗爭、罷工的擴散。研究發現，即使存在審查，社群連結仍能促進跨城市擴散。這讓我們看見「貼文遭處置」和「資訊能否傳到其他地方」是兩個需要分別測量的結果。<br><a href="https://doi.org/10.3982/ECTA20146">〈Social Media and Collective Action in China〉</a></p>
+  </details>
+  <aside class="discussion"><span class="seal" aria-hidden="true">證</span><strong>先討論。</strong> 若中央同時想掌握民怨、避免抗爭擴散，哪種消息有機會留下，哪種較可能被限制？先提出一項可由貼文或報導資料檢查的預測。</aside>
+</section>
+<section id="p-effects" class="panel" role="tabpanel" aria-labelledby="t-effects" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">二</p><div><h2>機制</h2><p class="lede">從新聞能否生產、是否能被找到，到讀者願不願意發言。相同的「看不到」可能由不同環節造成。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></p></header>
+
+  <article class="path">
+    <h3>新聞准入與發布</h3>
+    <ol aria-label="新聞准入路徑"><li>採編、轉載和平台服務有許可規範</li><li>原創、轉載受不同資格與來源規則約束</li><li>影響可發布的新聞與來源多樣性</li></ol>
+    <p>查〈互聯網新聞信息服務管理規定〉第 5、15 條。分清「能開平台」與「能原創採編」各需要的資格。<a href="https://www.cac.gov.cn/2017-05/02/c_1120902760.htm">國家網信辦規定</a></p>
+  </article>
+  <article class="path">
+    <h3>內容處置與取得資訊的成本</h3>
+    <ol aria-label="可見性路徑"><li>網路接取受限，或平台執行內容審核</li><li>資訊可能無法發布、被移除，或更難找到</li><li>讀者接觸替代資訊的機會可能下降</li></ol>
+    <p>Roberts 稱取得資訊的額外時間或困難為「摩擦」。觀察時核對多個入口、時間點與帳號。直接連結仍可讀、搜尋卻找不到，和內容下架需要不同證據。<a href="https://doi.org/10.23943/9781400890057">Roberts（2018）</a></p>
+  </article>
+  <article class="path">
+    <h3>議題轉移與注意力競爭</h3>
+    <ol aria-label="注意力路徑"><li>官方敘事或其他議題增加</li><li>批評仍可存在，但曝光可能被擠掉</li><li>共同知道某議題的人可能變少</li></ol>
+    <p>King 等人分析政府背景的社群發文，將不少內容解釋為注意力轉移。若要檢查效果，應比較發文時點、來源、議題占比與實際觸及。僅憑正面貼文增加，仍難判斷形成原因。<a href="https://doi.org/10.1017/S0003055417000144">King、Pan 與 Roberts（2017）</a></p>
+  </article>
+  <article class="path">
+    <h3>監控與預期後果</h3>
+    <ol aria-label="自我審查路徑"><li>發言者認為資料可以連回個人</li><li>預期受到行政、職場或其他不利處置</li><li>可能改用私下表達或停止發言</li></ol>
+    <p>裴敏欣的「預防性壓制」有助於理解掌握資訊與介入時機的關係。課綱中的天網、雪亮工程適合用來問誰握有資料、能用於何種目的。監視設備、網路內容審查、社會信用紀錄各有制度來源，查證時應先分辨資料與權限。<a href="https://fairbank.fas.harvard.edu/events/critical-issues-confronting-china-featuring-minxin-pei/">裴敏欣研究講座</a>　<a href="https://doi.org/10.1017/lsi.2021.56">社會信用體系研究</a></p>
+  </article>
+  <aside class="discussion"><span class="seal" aria-hidden="true">證</span><strong>判讀原則。</strong> 公開規範能回答誰有權限。貼文、介面與時間紀錄能回答發生了什麼。要把一次刪文歸因給特定部門或指令，還需要通知、處置說明或其他可交叉核對的紀錄。</aside>
+</section>
+<section id="p-institutions" class="panel" role="tabpanel" aria-labelledby="t-institutions" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">三</p><div><h2>組織</h2><p class="lede">依 2018 年改革方案、2023 年國務院機構通知與相關規範畫出主要關係。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></p></header>
+  <figure class="org-figure" aria-labelledby="org-caption">
+    <figcaption id="org-caption">中國媒體治理的三條組織路徑</figcaption>
+    <div class="org-controls" role="group" aria-label="選擇組織路徑" hidden>
+      <button type="button" data-org-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-org-filter="press" aria-pressed="false">宣傳與出版</button>
+      <button type="button" data-org-filter="online" aria-pressed="false">網路新聞</button>
+      <button type="button" data-org-filter="broadcast" aria-pressed="false">廣電與視聽</button>
+    </div>
+    <div class="org-grid">
+      <article class="org-lane" data-org-route="press">
+        <h3>宣傳與新聞出版</h3>
+        <ol>
+          <li><strong>中共中央宣傳部</strong><span>承擔宣傳工作與統一管理新聞出版</span></li>
+          <li><span class="edge-label">對外掛牌</span><strong>國家新聞出版署</strong><span>新聞出版管理的對外名稱</span></li>
+          <li><span class="edge-label">依主管權責管理</span><strong>新聞出版單位</strong><span>依機構分工進行編採與出版</span></li>
+        </ol>
+        <p><a href="https://www.mem.gov.cn/xw/ztzl/2018/ggjxs/dzfz/201803/t20180321_227486.shtml">2018 年改革方案第 11 項</a></p>
+      </article>
+      <article class="org-lane" data-org-route="online">
+        <h3>網路新聞與平台</h3>
+        <ol>
+          <li><strong>中央網絡安全和信息化委員會</strong><span>黨中央的議事協調機構</span></li>
+          <li><span class="edge-label">辦事機構</span><strong>中央網信辦／國家網信辦</strong><span>一個機構、兩塊牌子</span></li>
+          <li><span class="edge-label">依規監管</span><strong>網路新聞服務與平台</strong><span>地方網信辦按職責負責屬地監管，平台履行內容管理義務</span></li>
+        </ol>
+        <p><a href="https://www.mee.gov.cn/zcwj/gwywj/202303/t20230320_1021204.shtml">2023 年機構設置通知</a>　<a href="https://www.cac.gov.cn/2017-05/02/c_1120902760.htm">網路新聞規定</a></p>
+      </article>
+      <article class="org-lane" data-org-route="broadcast">
+        <h3>廣電與網路視聽</h3>
+        <ol>
+          <li><strong>國務院</strong><span>國家行政系統</span></li>
+          <li><span class="edge-label">直屬機構</span><strong>國家廣播電視總局</strong><span>廣電行業管理與業務指導</span></li>
+          <li><span class="edge-label">行業監管</span><strong>廣播電視與網路視聽機構</strong><span>涉及網路視聽時，廣電總局會同有關部門管理</span></li>
+        </ol>
+        <p><a href="https://www.nrta.gov.cn/col/col2013/index.html">廣電總局職責</a></p>
+      </article>
+    </div>
+    <div class="org-cross" role="group" aria-labelledby="org-cross-title">
+      <h3 id="org-cross-title">總台同時涉及黨的領導與行政隸屬</h3>
+      <div class="org-cross-parents">
+        <div><p>中共中央宣傳部</p><span class="org-cross-edge">歸口領導</span></div>
+        <div><p>國務院</p><span class="org-cross-edge">直屬事業單位</span></div>
+      </div>
+      <p class="org-cross-child">中央廣播電視總台</p>
+    </div>
+    <div class="org-feedback" aria-live="polite" aria-atomic="true">
+      <strong id="org-title">讀圖方式</strong><p id="org-feedback">箭頭標示掛牌、辦事、隸屬或監管關係。網路新聞與網路視聽在同一服務上可能交會，要按內容與業務種類分辨主管權責。</p>
+    </div>
+  </figure>
+  <div class="distinction">
+    <article><h3>官媒是內容生產者</h3><p>《人民日報》是中共中央機關報。新華社是國務院直屬事業單位。中央廣播電視總台同為國務院直屬事業單位，2018 年方案明列歸口中央宣傳部領導。讀圖時區分總局管行業與總台製作、播出內容。<br><a href="https://cpc.people.com.cn/GB/64162/124442/7377149.html">人民日報社簡介</a>　<a href="https://www.mee.gov.cn/zcwj/gwywj/202303/t20230320_1021204.shtml">國務院通知</a>　<a href="https://www.mem.gov.cn/xw/ztzl/2018/ggjxs/dzfz/201803/t20180321_227486.shtml">2018 年改革方案第 36 項</a></p></article>
+    <article><h3>平台負責日常內容處置</h3><p>網信部門對平台內容管理責任進行監督檢查。平台本身也有審核制度與使用者規則。看到一則貼文被移除，可先查發文帳號通知、平台規則和處置時間，再找主管部門是否有相應的公開措施。<br><a href="https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm">《網路資訊內容生態治理規定》第 8、31、37 條</a></p></article>
+  </div>
+</section>
+<section id="p-compare" class="panel" role="tabpanel" aria-labelledby="t-compare" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">四</p><div><h2>案例</h2><p class="lede">以下三則為同一地區、同一公共服務爭議的教學模擬。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></p></header>
+  <div class="table-scroll" role="region" aria-label="三則貼文比較表" tabindex="0">
+  <table class="table">
+    <thead><tr><th scope="col">行為或結果</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">貼文內容</th><td>批評地方處置</td><td>同樣批評，另呼籲共同陳情</td><td>批評地方處置</td></tr>
+      <tr><th scope="row">直接連結</th><td>可讀</td><td>原可讀，稍後失效</td><td>可讀</td></tr>
+      <tr><th scope="row">主題搜尋</th><td>可找到</td><td>找不到</td><td>稍後找不到</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="workspace">
+    <form id="compare-form">
+      <h3>選擇能回答問題的配對</h3>
+      <label for="target">要比較什麼？</label>
+      <select id="target" name="target">
+        <option value="coordination">集體行動訊息會不會更容易受限？</option>
+        <option value="visibility">同樣可以直連，為何可見性不同？</option>
+      </select>
+      <label for="pair">比較對象</label>
+      <select id="pair" name="pair" required>
+        <option value="">選擇一組</option>
+        <option value="AB">甲與乙</option>
+        <option value="BC">乙與丙</option>
+        <option value="AC">甲與丙</option>
+      </select>
+      <button type="submit">檢查配對</button>
+    </form>
+    <div class="case-feedback" aria-live="polite" aria-atomic="true">
+      <h3 id="case-status">比較提示</h3>
+      <p id="case-answer">先確認比較的是貼文內容、直接連結是否有效，還是搜尋結果。</p>
+    </div>
+  </div>
+  <noscript><p>可展開以下解析核對比較結果。</p></noscript>
+  <details><summary>查看配對解析與替代解釋</summary>
+    <p><strong>甲與乙。</strong> 核心批評相同，但乙有共同陳情訊息，且直接連結失效。這和選擇性審查的預期相符。仍須檢查發文者是否自行刪除、帳號規則與平台通知。</p>
+    <p><strong>甲與丙。</strong> 兩則內容都可直連，但丙較難搜尋。可追查搜尋索引、帳號差異或搜尋規則變動。這組適合判斷可見性，還需要資料才能指認原因。</p>
+    <p><strong>乙與丙。</strong> 兩則都搜尋不到，但只有乙的直接連結失效，貼文內容也不同。這組適合描述不同結果，較難隔離單一機制。</p>
+  </details>
+
+  <article class="research" aria-labelledby="research-title">
+    <h3 id="research-title">跨境路徑｜援助、通訊基礎設施與媒體自由</h3>
+    <p>Lin、Lai 與 Wu（2025）將「援助換政策」模型用於媒體控制。論文提出兩條路徑。一是援助方可能對受援政府施壓、要求限制不利報導。二是通訊技術與基礎設施可能擴大受援政府掌握資訊的能力。</p>
+    <p><strong>發現。</strong> 在 2000–2020 年、108 國的追蹤資料中，中國援助與較低的受援國媒體自由顯著相關，通訊類援助的負向估計較大。</p>
+    <details><summary>查看模型、估計值與解讀限制</summary>
+      <p>表 1 模型 2 使用 OLS、國家及年份雙向固定效果、落後一年解釋變項與 HAC 標準誤，共 2,035 筆國家–年觀察。結果變項為 V-Dem 表達自由與替代資訊來源指標。援助額以三年移動平均按人口標準化並作對數轉換。</p>
+      <p>通訊類係數 −0.016，非通訊類係數 −0.005。論文報告兩者皆達統計顯著。模型估的是國家–年層次的關聯。要辨明個案是援助條件、設備用途，還是受援政府原有的政策所致，應另外核對協議、採購、政府指令與報導時間。</p>
+    </details>
+    <p><a href="https://doi.org/10.1093/irap/lcaf011">Lin、Lai 與 Wu（2025），《International Relations of the Asia-Pacific》</a></p>
+  </article>
+</section>
+<section id="p-quiz" class="panel" role="tabpanel" aria-labelledby="t-quiz" tabindex="-1" hidden>
+  <header class="ph"><p class="pn">五</p><div><h2>測驗</h2><p class="lede">五題單選，每題 1 分。最後一題短答供自評。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></p></header>
+  <form id="quiz-form">
+    <fieldset data-answer="b" data-explanation="策略性審查模型的重點是資訊取捨。揭露地方弊案有助中央監督，具動員潛力的訊息則可能增加統治者面對的政治風險。">
+      <legend>1. 為什麼政權可能容許部分地方揭弊，同時限制某些貼文？</legend>
+      <label class="choice"><input required type="radio" name="q1" value="a">因為揭弊訊息一定沒有政治影響</label>
+      <label class="choice"><input type="radio" name="q1" value="b">因為中央需要地方資訊，也想控制集體行動風險</label>
+      <label class="choice"><input type="radio" name="q1" value="c">因為媒體控制只涉及廣告收入</label>
+      <p class="feedback" hidden></p>
+    </fieldset>
+    <fieldset data-answer="c" data-explanation="總局承擔行業管理與業務監管。總台則是內容生產與傳播機構。判斷事件時須確認是在談行業規則，還是在談節目的製作與播送。">
+      <legend>2. 想查廣播電視的行業監管職責，先看哪個機構？</legend>
+      <label class="choice"><input required type="radio" name="q2" value="a">中央廣播電視總台</label>
+      <label class="choice"><input type="radio" name="q2" value="b">新華社</label>
+      <label class="choice"><input type="radio" name="q2" value="c">國家廣播電視總局</label>
+      <p class="feedback" hidden></p>
+    </fieldset>
+    <fieldset data-answer="a" data-explanation="直接連結仍可讀，先查搜尋與曝光機制。可比較其他帳號、時間點和搜尋條件，再尋找實際處置紀錄。">
+      <legend>3. 貼文網址還能開啟，但搜尋不到。最直接要先查什麼？</legend>
+      <label class="choice"><input required type="radio" name="q3" value="a">搜尋入口、索引與曝光條件</label>
+      <label class="choice"><input type="radio" name="q3" value="b">先假定內容已全面下架</label>
+      <label class="choice"><input type="radio" name="q3" value="c">只查作者戶籍</label>
+      <p class="feedback" hidden></p>
+    </fieldset>
+    <fieldset data-answer="b" data-explanation="研究的觀察層次是國家與年份。結果顯示估計關聯的方向。設備用途、外部政策壓力或單篇新聞被限制的原因，需要另外查證。">
+      <legend>4. 哪一句最接近 Lin 等人（2025）的研究發現？</legend>
+      <label class="choice"><input required type="radio" name="q4" value="a">每項通訊設備都已被證實用於審查</label>
+      <label class="choice"><input type="radio" name="q4" value="b">跨國資料中，通訊類中國援助與較低的受援國媒體自由相關</label>
+      <label class="choice"><input type="radio" name="q4" value="c">只要接受援助，每一個國家的媒體自由必然下降</label>
+      <p class="feedback" hidden></p>
+    </fieldset>
+    <fieldset data-answer="c" data-explanation="機構文件能說明一般權責。要判斷某一次處置出於何方，仍應取得能連結指令到該則貼文的證據。">
+      <legend>5. 要證明某次刪文是由監管機關要求，哪項資料最有辨識力？</legend>
+      <label class="choice"><input required type="radio" name="q5" value="a">一張只有貼文空白頁的截圖</label>
+      <label class="choice"><input type="radio" name="q5" value="b">該平台的整體廣告收入</label>
+      <label class="choice"><input type="radio" name="q5" value="c">可驗證、能對到該貼文與時間的處置通知</label>
+      <p class="feedback" hidden></p>
+    </fieldset>
+    <div class="actions">
+      <button type="submit">交卷看解析</button>
+      <button type="reset" class="secondary">重新作答</button>
+      <p id="score" role="status"></p>
+    </div>
+  </form>
+  <noscript><p>即時計分需要 JavaScript。單選答案依序為 B、C、A、B、C。</p></noscript>
+  <div class="transfer">
+    <h3><label for="short-answer">短答遷移題</label></h3>
+    <p id="short-prompt">地方記者的揭弊報導仍可閱讀，但某些邀人共同陳情的貼文連結失效。請提出一個政權動機、一個可能介入環節，以及一項足以區分「平台依自己的規則處置」與「監管機關發出要求」的證據。</p>
+    <textarea id="short-answer" aria-describedby="short-prompt" placeholder="先寫一個推論，再寫要查的紀錄"></textarea>
+    <details><summary>展開短答自評</summary>
+      <p>例如，公開揭弊可提供地方治理資訊，共同陳情訊息則可能降低動員成本。平台審核是可檢查的一環。比對可驗證的主管機關通知、平台回覆與貼文時間，才能追查這次處置是否與外部要求相連。若只有連結失效紀錄，答案仍有機制上的不確定性。</p>
+    </details>
+  </div>
+</section>
+  </main>
+
+  <section class="refs" aria-label="課綱與來源索引"><div>
+  <h3>課綱與來源索引</h3>
+  <p>本講義以《國防大學「中國大陸問題研究」課程規劃綱要（初稿）》第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。</p>
+  <details><summary>開啟完整學術文獻與制度文件</summary>
+    <h4>學術文獻</h4>
+    <ol>
+      <li>Linz, Juan J. 2000. <a href="https://doi.org/10.1515/9781685850043-004">Totalitarian and Authoritarian Regimes，第二章</a>。</li>
+      <li>Guriev, Sergei, and Daniel Treisman. 2019. <a href="https://doi.org/10.1257/jep.33.4.100">“Informational Autocrats.”</a> <em>Journal of Economic Perspectives</em> 33(4), 100–127。</li>
+      <li>Lorentzen, Peter. 2014. <a href="https://doi.org/10.1111/ajps.12065">“China’s Strategic Censorship.”</a> <em>American Journal of Political Science</em> 58(2), 402–414。</li>
+      <li>King, Gary, Jennifer Pan, and Margaret E. Roberts. 2013. <a href="https://doi.org/10.1017/S0003055413000014">“How Censorship in China Allows Government Criticism but Silences Collective Expression.”</a> <em>American Political Science Review</em> 107(2), 326–343。</li>
+      <li>King, Gary, Jennifer Pan, and Margaret E. Roberts. 2014. <a href="https://doi.org/10.1126/science.1251722">“Reverse-Engineering Censorship in China.”</a> <em>Science</em> 345(6199), 1251722。</li>
+      <li>King, Gary, Jennifer Pan, and Margaret E. Roberts. 2017. <a href="https://doi.org/10.1017/S0003055417000144">“How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument.”</a> <em>American Political Science Review</em> 111(3), 484–501。</li>
+      <li>Qin, Bei, David Strömberg, and Yanhui Wu. 2017. <a href="https://doi.org/10.1257/jep.31.1.117">“Why Does China Allow Freer Social Media? Protests versus Surveillance and Propaganda.”</a> <em>Journal of Economic Perspectives</em> 31(1), 117–140。</li>
+      <li>Qin, Bei, David Strömberg, and Yanhui Wu. 2024. <a href="https://doi.org/10.3982/ECTA20146">“Social Media and Collective Action in China.”</a> <em>Econometrica</em>。</li>
+      <li>Roberts, Margaret E. 2018. <a href="https://doi.org/10.23943/9781400890057"><em>Censored: Distraction and Diversion Inside China’s Great Firewall.</em></a> Princeton University Press。</li>
+      <li>Lin, Wen-Cheng, Ding-Yi Lai, and Wen-Chin Wu. 2025. <a href="https://doi.org/10.1093/irap/lcaf011">“Chinese Foreign Aid and the Erosion of Media Freedom.”</a> <em>International Relations of the Asia-Pacific</em> 25(3), lcaf011。</li>
+    </ol>
+    <h4>制度文件</h4>
+    <ol>
+      <li>中共中央（2018）。<a href="https://www.mem.gov.cn/xw/ztzl/2018/ggjxs/dzfz/201803/t20180321_227486.shtml">《深化黨和國家機構改革方案》</a>。中央網信委、新聞出版、廣電總局與總台相關條文。</li>
+      <li>國務院（2023）。<a href="https://www.mee.gov.cn/zcwj/gwywj/202303/t20230320_1021204.shtml">《國務院關於機構設置的通知》</a>。國發〔2023〕5 號。</li>
+      <li>國家互聯網信息辦公室（2017）。<a href="https://www.cac.gov.cn/2017-05/02/c_1120902760.htm">《互聯網新聞信息服務管理規定》</a>。第 4、5、15 條。</li>
+      <li>國家互聯網信息辦公室（2019 公布，2020 施行）。<a href="https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm">《網絡信息內容生態治理規定》</a>。第 8、31、37 條。</li>
+      <li>國家廣播電視總局。<a href="https://www.nrta.gov.cn/col/col2013/index.html">機構職責</a>。廣電與網路視聽服務監管。</li>
+    </ol>
+  </details>
+  </div></section>
+</div>
+
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+const allBtn = document.querySelector('#show-all');
+const tabList = document.querySelector('[role="tablist"]');
+const narrowNavigation = window.matchMedia('(max-width: 1000px)');
+function updateTabOrientation() {
+  tabList.setAttribute('aria-orientation', narrowNavigation.matches ? 'horizontal' : 'vertical');
+}
+updateTabOrientation();
+narrowNavigation.addEventListener('change', updateTabOrientation);
+let allMode = false, current = 0;
+
+function select(i, focus) {
+  current = i; allMode = false;
+  allBtn.setAttribute('aria-pressed', 'false');
+  allBtn.textContent = '一次顯示全部';
+  tabs.forEach((t, k) => {
+    const on = k === i;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    panels[k].hidden = !on;
+  });
+  const id = tabs[i].getAttribute('aria-controls').slice(2);
+  if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+  if (focus) { tabs[i].focus(); panels[i].focus({preventScroll: true}); }
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(i, true));
+  t.addEventListener('keydown', e => {
+    const map = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1};
+    if (e.key in map) { e.preventDefault(); select((i + map[e.key] + tabs.length) % tabs.length, true); }
+    else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+    else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+  });
+});
+
+allBtn.addEventListener('click', () => {
+  allMode = !allMode;
+  allBtn.setAttribute('aria-pressed', String(allMode));
+  allBtn.textContent = allMode ? '回到分頁' : '一次顯示全部';
+  if (allMode) {
+    panels.forEach(p => { p.hidden = false; });
+    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+  } else select(current, false);
+});
+
+window.addEventListener('hashchange', () => {
+  const i = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
+  if (i > -1) select(i, false);
+});
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); select(1, true); });
+
+const start = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
+select(start > -1 ? start : 0, false);
+
+/* ── 以下三段行為沿用舊版，未更動 ───────────────────────────── */
+const comparison = document.querySelector('#compare-form');
+const caseTitle = document.querySelector('#case-status');
+const caseAnswer = document.querySelector('#case-answer');
+const pairFeedback = {
+  coordination: {
+    AB: ['配對適合', '甲、乙批評同一件事，乙多了共同陳情訊息且連結失效。可進一步查平台通知、作者是否自行刪除，以及其他相近貼文的處置。'],
+    BC: ['兩項條件一起變了', '乙、丙的內容和連結狀態都有差別。若要聚焦集體行動訊息，甲、乙是較直接的比較。'],
+    AC: ['再換一組', '甲、丙都沒有共同陳情訊息，且仍可直連。這組較適合比較可見性。']
+  },
+  visibility: {
+    AB: ['再換一組', '乙的連結已失效。這組會同時比較內容可用性與可見性。'],
+    BC: ['兩項條件一起變了', '乙、丙雖然都搜尋不到，但連結狀態也不同。可改選都能直連的甲、丙。'],
+    AC: ['配對適合', '甲、丙都可直連，差別在搜尋結果。可比較不同帳號、時間與搜尋入口，確認可見性是否真的改變。']
+  }
+};
+comparison.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(comparison);
+  [caseTitle.textContent, caseAnswer.textContent] = pairFeedback[data.get('target')][data.get('pair')];
+});
+comparison.addEventListener('change', event => {
+  if (event.target.id === 'target') comparison.elements.pair.value = '';
+  caseTitle.textContent = '比較提示';
+  caseAnswer.textContent = '先確認兩則貼文相同的部分，再看哪一項差異最接近你的問題。';
+});
+
+const quiz = document.querySelector('#quiz-form');
+const questions = [...quiz.querySelectorAll('fieldset')];
+const score = document.querySelector('#score');
+function clearGrade() {
+  score.textContent = '';
+  questions.forEach(q => { q.querySelector('.feedback').hidden = true; });
+}
+quiz.addEventListener('submit', event => {
+  event.preventDefault();
+  const answers = new FormData(quiz);
+  let correct = 0;
+  questions.forEach(question => {
+    const name = question.querySelector('input').name;
+    const result = answers.get(name) === question.dataset.answer;
+    const feedback = question.querySelector('.feedback');
+    const label = [...question.querySelectorAll('input')]
+      .find(i => i.value === question.dataset.answer).parentElement.textContent.trim();
+    if (result) correct += 1;
+    feedback.dataset.result = result ? 'correct' : 'wrong';
+    feedback.textContent = (result ? '答對了。' : '本題答案是「' + label + '」。') + question.dataset.explanation;
+    feedback.hidden = false;
+  });
+  const head = correct === questions.length ? '五題全中。' : '得分 ' + correct + ' / ' + questions.length + '。';
+  score.textContent = head + '這五題檢查的是能不能把現象、機制與證據分開，不是檢查記得多少名詞；解析在各題下方。';
+});
+quiz.addEventListener('change', clearGrade);
+quiz.addEventListener('reset', clearGrade);
+
+const orgControls = document.querySelector('.org-controls');
+const orgButtons = [...orgControls.querySelectorAll('button[data-org-filter]')];
+const orgRoutes = [...document.querySelectorAll('[data-org-route]')];
+const orgTitle = document.querySelector('#org-title');
+const orgFeedback = document.querySelector('#org-feedback');
+const orgText = {
+  all: [orgTitle.textContent, orgFeedback.textContent],
+  press: ['宣傳與出版', '分析新聞採編或出版資格時，先查中央宣傳部與國家新聞出版署的掛牌關係，再辨認實際生產內容的新聞出版單位。網路新聞資格另看網信規範。'],
+  online: ['網路新聞與平台', '分析網路新聞許可或社群平台處置，先看中央與地方網信部門的法定職責，再檢查平台的處置紀錄。規則制定、監督與單次執行需要不同證據。'],
+  broadcast: ['廣電與視聽', '分析廣播電視和網路視聽，先看廣電總局的行業監管，再辨認實際製播單位。涉及同一服務的新聞與視聽部分，可同時核對網信和廣電規範。']
+};
+function selectOrgRoute(key) {
+  if (!Object.hasOwn(orgText, key)) return;
+  orgButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.orgFilter === key)));
+  orgRoutes.forEach(r => { r.dataset.active = String(r.dataset.orgRoute === key); });
+  [orgTitle.textContent, orgFeedback.textContent] = orgText[key];
+}
+orgControls.hidden = false;
+orgButtons.forEach(b => b.addEventListener('click', () => selectOrgRoute(b.dataset.orgFilter)));
+</script>
+</body>
+</html>
