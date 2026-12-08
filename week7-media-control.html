@@ -44,8 +44,6 @@ padding:.38rem max(7px,env(safe-area-inset-right,0px)) calc(.38rem + env(safe-ar
 font-weight:700;text-align:center;background:none;border:0;cursor:pointer}
 .tab:hover{background:var(--ice)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--white)}
-.read-all{background:transparent;color:var(--blue);border:1px solid var(--rule);padding:.4rem .7rem;min-height:44px;cursor:pointer}
-.read-all:hover{background:var(--ice)}
 main{padding:1.5rem 0 0;min-width:0;overflow-x:clip}
 .panel{max-width:72ch;margin-inline:auto}
 #p-map{max-width:1060px}
@@ -205,7 +203,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 @media(prefers-reduced-motion:reduce){summary::before{transition:none}.panel[data-slide]{animation:none}}
 @media print{
   body{background-image:none;padding-bottom:0}
-  .chapter-nav,.read-all,.skip,.actions{display:none}
+  .chapter-nav,.skip,.actions{display:none}
   .shell{display:block;padding:0}
   main{padding:0}
   .panel[hidden]{display:block}
@@ -478,7 +476,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </nav>
 
   <section class="refs" aria-label="課綱與來源索引"><div>
-    <button class="read-all" id="show-all" type="button" aria-pressed="false">一次顯示全部</button>
   <h3>課綱與來源索引</h3>
   <p>本講義以《國防大學「中國大陸問題研究」課程規劃綱要（初稿）》第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。</p>
   <details><summary>開啟完整學術文獻與制度文件</summary>
@@ -510,15 +507,12 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 <script>
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
-const allBtn = document.querySelector('#show-all');
 const chapterContent = document.querySelector('#chapter-content');
-let allMode = false, current = 0;
+let current = 0;
 
 function select(i, focus, slide = false) {
   const direction = slide ? Math.sign(i - current) : 0;
-  current = i; allMode = false;
-  allBtn.setAttribute('aria-pressed', 'false');
-  allBtn.textContent = '一次顯示全部';
+  current = i;
   tabs.forEach((t, k) => {
     const on = k === i;
     t.setAttribute('aria-selected', String(on));
@@ -544,7 +538,6 @@ tabs.forEach((t, i) => {
 });
 
 function moveChapter(step) {
-  if (allMode) return false;
   const next = current + step;
   if (next < 0 || next >= tabs.length) return false;
   select(next, false, true);
@@ -561,7 +554,7 @@ function horizontalDistance(dx, dy, threshold) {
 }
 chapterContent.addEventListener('touchstart', event => {
   swipe = null;
-  if (allMode || event.touches.length !== 1 || gestureExcluded(event.target)) return;
+  if (event.touches.length !== 1 || gestureExcluded(event.target)) return;
   const touch = event.touches[0];
   swipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
 }, {passive: true});
@@ -587,7 +580,7 @@ chapterContent.addEventListener('touchcancel', () => { swipe = null; }, {passive
 
 let wheelDistance = 0, lastWheel = -Infinity, wheelTurned = false;
 chapterContent.addEventListener('wheel', event => {
-  if (allMode || event.ctrlKey || gestureExcluded(event.target) || !horizontalDistance(event.deltaX, event.deltaY, 1)) return;
+  if (event.ctrlKey || gestureExcluded(event.target) || !horizontalDistance(event.deltaX, event.deltaY, 1)) return;
   const time = event.timeStamp;
   if (time - lastWheel > 180) { wheelDistance = 0; wheelTurned = false; }
   lastWheel = time;
@@ -601,18 +594,6 @@ chapterContent.addEventListener('wheel', event => {
     wheelTurned = true;
   }
 }, {passive: false});
-
-allBtn.addEventListener('click', () => {
-  allMode = !allMode;
-  allBtn.setAttribute('aria-pressed', String(allMode));
-  allBtn.textContent = allMode ? '回到分頁' : '一次顯示全部';
-  if (allMode) {
-    panels.forEach(p => { p.hidden = false; delete p.dataset.slide; });
-    panels[current].focus({preventScroll: true});
-    window.scrollTo({top: 0, behavior: 'instant'});
-    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
-  } else select(current, false);
-});
 
 window.addEventListener('hashchange', () => {
   const i = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
