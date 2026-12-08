@@ -2,15 +2,15 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第七週｜媒體控制的動機、機制與組織</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf9f5'/%3E%3Crect x='6' y='7' width='20' height='3' fill='%23192a37'/%3E%3Crect x='6' y='14' width='13' height='3' fill='%23192a37'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23983c31'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#faf9f5;--white:#fff;--ink:#192a37;--sub:#435560;--blue:#32556f;
---ice:#e8eff2;--ice2:#dae7ec;--rule:#a0b4bf;--red:#983c31;--rail:206px}
+--ice:#e8eff2;--ice2:#dae7ec;--rule:#a0b4bf;--red:#983c31;--page-pad:clamp(14px,3vw,34px)}
 *{box-sizing:border-box}
 html{color-scheme:light;scrollbar-color:var(--rule) var(--paper)}
-body{margin:0;background-color:var(--paper);color:var(--ink);caret-color:var(--blue);accent-color:var(--blue);
+body{margin:0;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px));background-color:var(--paper);color:var(--ink);caret-color:var(--blue);accent-color:var(--blue);
 font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16.5px;line-height:1.78;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.05'/%3E%3C/svg%3E")}
 h1,h2,h3,.pn,.k{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
@@ -29,43 +29,35 @@ li::marker{color:var(--blue)}
 .skip{position:absolute;left:1rem;top:-10rem;background:var(--white);padding:.5rem 1rem;z-index:9}
 .skip:focus{top:1rem}
 
-/* 刊頭：罫線帶，不置中 */
-.mast{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:baseline;gap:0 1.6rem;
-border-bottom:1px solid var(--ink);padding:1.15rem clamp(18px,3vw,40px) .9rem}
+/* 刊頭與章節底欄 */
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.6rem;
+border-bottom:1px solid var(--ink);padding:1.15rem var(--page-pad) .9rem}
 .mast .course{margin:0;font-size:14px;letter-spacing:.14em;color:var(--sub)}
 .mast h1{font-size:clamp(21px,2.3vw,29px);letter-spacing:.02em}
 
-/* 版心：左縱欄＋右內文，刻意不對稱 */
-.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:start;
-padding:0 clamp(18px,3vw,40px) 3.5rem}
-.rail{position:sticky;top:0;align-self:start;padding:1.5rem 1.4rem 1.5rem 0;border-right:1px solid var(--rule);
-display:flex;flex-direction:column;gap:.1rem}
-.rail [role="tablist"]{display:flex;flex-direction:column;gap:.1rem;min-width:0}
-.tab{display:grid;grid-template-columns:2.1rem 1fr;grid-template-areas:"k nm" ". sb";gap:0 .5rem;
-background:none;border:0;padding:.62rem .7rem;text-align:start;cursor:pointer;min-height:44px;color:var(--ink)}
+/* 章節底欄與正文 */
+.shell{width:min(100%,1260px);margin-inline:auto;padding:0 var(--page-pad) 2.5rem}
+.chapter-nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--rule);
+padding:.38rem max(7px,env(safe-area-inset-right,0px)) calc(.38rem + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px))}
+.chapter-tabs{display:flex;gap:.18rem;width:min(100%,40rem);margin-inline:auto}
+.tab{flex:1;min-width:0;min-height:44px;white-space:nowrap;padding:.45rem .15rem;color:var(--ink);
+font-weight:700;text-align:center;background:none;border:0;cursor:pointer}
 .tab:hover{background:var(--ice)}
-.tab .k{grid-area:k;font-size:1.15rem;color:var(--blue);line-height:1.1}
-.tab .nm{grid-area:nm;font-weight:700;letter-spacing:.06em}
-.tab .sb{grid-area:sb;font-size:12.5px;color:var(--sub);line-height:1.45}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--white)}
-.tab[aria-selected="true"] .k,.tab[aria-selected="true"] .sb{color:var(--ice2)}
-.railfoot{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--rule)}
-.railfoot button{background:none;border:1px solid var(--rule);color:var(--blue);padding:.42rem .6rem;
-font-size:13.5px;cursor:pointer;min-height:44px;width:100%}
-.railfoot button:hover{background:var(--ice)}
-
-main{padding:1.5rem 0 0 clamp(20px,3.2vw,52px);min-width:0}
-.panel{max-width:72ch}
+.read-all{background:transparent;color:var(--blue);border:1px solid var(--rule);padding:.4rem .7rem;min-height:44px;cursor:pointer}
+.read-all:hover{background:var(--ice)}
+main{padding:1.5rem 0 0;min-width:0;overflow-x:clip}
+.panel{max-width:72ch;margin-inline:auto}
 #p-map{max-width:1060px}
+.panel[data-slide="forward"]{animation:chapter-forward .18s ease-out}
+.panel[data-slide="backward"]{animation:chapter-backward .18s ease-out}
+@keyframes chapter-forward{from{opacity:.5;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes chapter-backward{from{opacity:.5;transform:translateX(-12px)}to{opacity:1;transform:none}}
 .panel[hidden]{display:none}
 .ph{display:grid;grid-template-columns:auto 1fr;gap:0 1.1rem;align-items:start;
 border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:1.6rem}
 .ph .pn{grid-row:1/3;margin:0;font-size:2.6rem;line-height:.9;color:#7a8f9c}
 .ph .lede{margin:.4em 0 0;color:var(--sub);max-width:46ch}
-.here{grid-column:2;margin:.75rem 0 0;display:flex;align-items:center;gap:.42rem;font-size:12.5px;color:var(--sub)}
-.here span{letter-spacing:.14em;margin-inline-end:.3rem}
-.here i{inline-size:.52rem;block-size:.52rem;border:1px solid var(--rule);display:block}
-.here i.on{background:var(--red);border-color:var(--red)}
 .intro{color:var(--sub);border-left:1px solid var(--rule);padding-left:1rem;margin-bottom:1.6rem}
 
 /* 架構圖 */
@@ -193,25 +185,16 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 .refs li{margin:.42em 0;overflow-wrap:anywhere;font-size:14.5px}
 .refs>div{max-width:84ch}
 
-@media(max-width:1000px){
-  :root{--rail:0px}
-  .mast{grid-template-columns:1fr;gap:.35rem}
-  .shell{display:block}
-  .rail{position:static;display:block;border-right:0;border-bottom:1px solid var(--rule);padding:.7rem 0}
-  .rail [role="tablist"]{display:flex;flex-direction:row;flex-wrap:wrap;gap:.35rem}
-  .tab{display:flex;flex:1 0 15%;align-items:center;justify-content:center;gap:.35rem;min-width:0;text-align:center;padding:.45rem .25rem}
-  .tab .k{flex:none}
-  .tab .sb{display:none}
-  .railfoot{margin:.45rem 0 0;padding:0;border:0;display:flex;justify-content:flex-end}
-  .railfoot button{width:auto;white-space:nowrap}
-  main{padding:1.4rem 0 0}
+@media(max-width:840px){
   .path ol,.org-grid,.distinction,.workspace,.reading{grid-template-columns:1fr;gap:.8rem}
   .path li+li::before{left:.85rem;top:-.5rem;transform:rotate(135deg)}
 }
 @media(max-width:580px){
-  .mast,.shell{padding-inline:14px}
   .mast{padding-top:.9rem;padding-bottom:.7rem}
-  .rail .tab{flex-basis:30%}
+  .mast{display:block}
+  .mast h1{margin-top:.3rem}
+  main{padding-top:1rem}
+  .tab{font-size:15px}
   .ph{gap:0 .65rem;padding-bottom:.7rem;margin-bottom:1rem}
   .ph .pn{font-size:2rem}
   h1,h2{word-break:normal}
@@ -219,10 +202,10 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   .table{min-width:490px}
   .workspace form,.case-feedback{padding:14px}
 }
-@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}.panel[data-slide]{animation:none}}
 @media print{
-  body{background-image:none}
-  .rail,.railfoot,.skip,.actions,.here{display:none}
+  body{background-image:none;padding-bottom:0}
+  .chapter-nav,.read-all,.skip,.actions{display:none}
   .shell{display:block;padding:0}
   main{padding:0}
   .panel[hidden]{display:block}
@@ -245,14 +228,9 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 </header>
 
 <div class="shell">
-  <nav class="rail" aria-label="講義分頁">
-    <div role="tablist" aria-orientation="vertical" aria-label="講義分頁"><button id="t-map" class="tab" role="tab" type="button" aria-controls="p-map" aria-selected="false" tabindex="-1"><span class="k">〇</span><span class="nm">全圖</span><span class="sb">理論怎麼接起來</span></button><button id="t-theory" class="tab" role="tab" type="button" aria-controls="p-theory" aria-selected="false" tabindex="-1"><span class="k">一</span><span class="nm">動機</span><span class="sb">政權為什麼要控制</span></button><button id="t-effects" class="tab" role="tab" type="button" aria-controls="p-effects" aria-selected="false" tabindex="-1"><span class="k">二</span><span class="nm">機制</span><span class="sb">控制發生在哪一環</span></button><button id="t-institutions" class="tab" role="tab" type="button" aria-controls="p-institutions" aria-selected="false" tabindex="-1"><span class="k">三</span><span class="nm">組織</span><span class="sb">誰定方向、誰監管、誰執行</span></button><button id="t-compare" class="tab" role="tab" type="button" aria-controls="p-compare" aria-selected="false" tabindex="-1"><span class="k">四</span><span class="nm">案例</span><span class="sb">先比較現象，再判定機制</span></button><button id="t-quiz" class="tab" role="tab" type="button" aria-controls="p-quiz" aria-selected="false" tabindex="-1"><span class="k">五</span><span class="nm">測驗</span><span class="sb">從現象找出機制和證據</span></button></div>
-    <div class="railfoot"><button id="show-all" type="button" aria-pressed="false">一次顯示全部</button></div>
-  </nav>
-
-  <main>
+  <main id="chapter-content">
 <section id="p-map" class="panel" role="tabpanel" aria-labelledby="t-map" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">〇</p><div><h2>全圖</h2><p class="lede">三個動機、四個機制、三種可觀察結果，以及一條回頭的訊號。</p></div><p class="here" aria-hidden="true"><span>這一頁是全圖</span></p></header>
+  <header class="ph"><p class="pn">〇</p><div><h2>全圖</h2><p class="lede">三個動機、四個機制、三種可觀察結果，以及一條回頭的訊號。</p></div></header>
 <figure class="mapwrap"><svg viewBox="0 0 1000 400" role="img" aria-labelledby="mapT mapD" class="map"><title id="mapT">媒體控制的理論架構圖</title><desc id="mapD">三個政權動機連到四個運作機制，四個機制連到三種可觀察結果；一條虛線表示公開討論回頭提供中央關於地方的訊號。</desc><defs><marker id="a" markerWidth="7" markerHeight="6" refX="6.4" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="var(--blue)"/></marker></defs><text x="0" y="26" class="b">動機</text><text x="0" y="154" class="b">機制</text><text x="0" y="282" class="b">可觀察的結果</text><rect x="40" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="170.0" y="64" class="n">維持統治正當性</text><text x="170.0" y="84" class="c">Guriev 與 Treisman 2019</text><rect x="370" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="500.0" y="64" class="n">提高集體行動門檻</text><text x="500.0" y="84" class="c">King、Pan 與 Roberts 2013・2014</text><rect x="700" y="40" width="260" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="830.0" y="64" class="n">掌握地方問題</text><text x="830.0" y="84" class="c">Lorentzen 2014・Qin 等 2017</text><rect x="40" y="168" width="225" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="152.5" y="192" class="n">新聞准入與發布</text><text x="152.5" y="212" class="c">互聯網新聞信息服務管理規定</text><rect x="285" y="168" width="225" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="397.5" y="192" class="n">議題轉移</text><text x="397.5" y="212" class="c">King 等 2017</text><rect x="530" y="168" width="210" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="635.0" y="192" class="n">內容處置與摩擦</text><text x="635.0" y="212" class="c">Roberts 2018</text><rect x="760" y="168" width="200" height="62" fill="var(--white)" stroke="var(--rule)"/><text x="860.0" y="192" class="n">監控與預期後果</text><text x="860.0" y="212" class="c">裴敏欣</text><rect x="150" y="296" width="240" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="270.0" y="326.0" class="n">能不能發布</text><rect x="410" y="296" width="230" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="525.0" y="326.0" class="n">找不找得到</text><rect x="660" y="296" width="240" height="50" fill="var(--white)" stroke="var(--rule)"/><text x="780.0" y="326.0" class="n">敢不敢發言</text><path d="M170.0 102 V135.0 H152.5 V168" class="e" marker-end="url(#a)"/><path d="M170.0 102 V135.0 H367.5 V168" class="e" marker-end="url(#a)"/><path d="M500.0 102 V135.0 H607.0 V168" class="e" marker-end="url(#a)"/><path d="M500.0 102 V135.0 H860.0 V168" class="e" marker-end="url(#a)"/><path d="M830.0 102 V135.0 H663.0 V168" class="e" marker-end="url(#a)"/><path d="M152.5 230 V263.0 H270.0 V296" class="e" marker-end="url(#a)"/><path d="M397.5 230 V263.0 H499.0 V296" class="e" marker-end="url(#a)"/><path d="M635.0 230 V263.0 H551.0 V296" class="e" marker-end="url(#a)"/><path d="M860.0 230 V263.0 H780.0 V296" class="e" marker-end="url(#a)"/><path d="M525 346 V386 H975 V71 H960" class="e d" marker-end="url(#a)"/><text x="752" y="372" class="c f">公開討論回頭提供中央關於地方的訊號（Qin 等）</text></svg>
   <div class="map-mobile">
     <article>
@@ -279,7 +257,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 </figure>
 </section>
 <section id="p-theory" class="panel" role="tabpanel" aria-labelledby="t-theory" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">一</p><div><h2>動機</h2><p class="lede">政權為什麼要控制媒體。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p></header>
+  <header class="ph"><p class="pn">一</p><div><h2>動機</h2><p class="lede">政權為什麼要控制媒體。</p></div></header>
 <p class="intro">課綱以「數位極權主義」為題。Linz 的比較政體框架提醒我們，極權涉及意識形態、權力中心與政治動員等特徵。媒體管制是其中一項觀察線索，政體分類還須檢查其他制度特徵。<a href="https://doi.org/10.1515/9781685850043-004">Linz，《極權與威權政體》</a></p>
 
   <article class="reading">
@@ -300,7 +278,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   <aside class="discussion"><span class="seal" aria-hidden="true">證</span><strong>先討論。</strong> 若中央同時想掌握民怨、避免抗爭擴散，哪種消息有機會留下，哪種較可能被限制？先提出一項可由貼文或報導資料檢查的預測。</aside>
 </section>
 <section id="p-effects" class="panel" role="tabpanel" aria-labelledby="t-effects" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">二</p><div><h2>機制</h2><p class="lede">從新聞能否生產、是否能被找到，到讀者願不願意發言。相同的「看不到」可能由不同環節造成。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></p></header>
+  <header class="ph"><p class="pn">二</p><div><h2>機制</h2><p class="lede">從新聞能否生產、是否能被找到，到讀者願不願意發言。相同的「看不到」可能由不同環節造成。</p></div></header>
 
   <article class="path">
     <h3>新聞准入與發布</h3>
@@ -325,7 +303,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   <aside class="discussion"><span class="seal" aria-hidden="true">證</span><strong>判讀原則。</strong> 公開規範能回答誰有權限。貼文、介面與時間紀錄能回答發生了什麼。要把一次刪文歸因給特定部門或指令，還需要通知、處置說明或其他可交叉核對的紀錄。</aside>
 </section>
 <section id="p-institutions" class="panel" role="tabpanel" aria-labelledby="t-institutions" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">三</p><div><h2>組織</h2><p class="lede">依 2018 年改革方案、2023 年國務院機構通知與相關規範畫出主要關係。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></p></header>
+  <header class="ph"><p class="pn">三</p><div><h2>組織</h2><p class="lede">依 2018 年改革方案、2023 年國務院機構通知與相關規範畫出主要關係。</p></div></header>
   <figure class="org-figure" aria-labelledby="org-caption">
     <figcaption id="org-caption">中國媒體治理的三條組織路徑</figcaption>
     <div class="org-controls" role="group" aria-label="選擇組織路徑" hidden>
@@ -381,7 +359,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </div>
 </section>
 <section id="p-compare" class="panel" role="tabpanel" aria-labelledby="t-compare" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">四</p><div><h2>案例</h2><p class="lede">以下三則為同一地區、同一公共服務爭議的教學模擬。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></p></header>
+  <header class="ph"><p class="pn">四</p><div><h2>案例</h2><p class="lede">以下三則為同一地區、同一公共服務爭議的教學模擬。</p></div></header>
   <div class="table-scroll" role="region" aria-label="三則貼文比較表" tabindex="0">
   <table class="table">
     <thead><tr><th scope="col">行為或結果</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th></tr></thead>
@@ -434,7 +412,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </article>
 </section>
 <section id="p-quiz" class="panel" role="tabpanel" aria-labelledby="t-quiz" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">五</p><div><h2>測驗</h2><p class="lede">五題單選，每題 1 分。最後一題短答供自評。</p></div><p class="here" aria-hidden="true"><span>你在這裡</span><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></p></header>
+  <header class="ph"><p class="pn">五</p><div><h2>測驗</h2><p class="lede">五題單選，每題 1 分。最後一題短答供自評。</p></div></header>
   <form id="quiz-form">
     <fieldset data-answer="b" data-explanation="策略性審查模型的重點是資訊取捨。揭露地方弊案有助中央監督，具動員潛力的訊息則可能增加統治者面對的政治風險。">
       <legend>1. 為什麼政權可能容許部分地方揭弊，同時限制某些貼文？</legend>
@@ -488,8 +466,19 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </div>
 </section>
   </main>
+  <nav class="chapter-nav" aria-label="講義章節">
+    <div class="chapter-tabs" role="tablist" aria-label="講義章節">
+      <button id="t-map" class="tab" role="tab" type="button" aria-controls="p-map" aria-selected="false" tabindex="-1">全圖</button>
+      <button id="t-theory" class="tab" role="tab" type="button" aria-controls="p-theory" aria-selected="false" tabindex="-1">動機</button>
+      <button id="t-effects" class="tab" role="tab" type="button" aria-controls="p-effects" aria-selected="false" tabindex="-1">機制</button>
+      <button id="t-institutions" class="tab" role="tab" type="button" aria-controls="p-institutions" aria-selected="false" tabindex="-1">組織</button>
+      <button id="t-compare" class="tab" role="tab" type="button" aria-controls="p-compare" aria-selected="false" tabindex="-1">案例</button>
+      <button id="t-quiz" class="tab" role="tab" type="button" aria-controls="p-quiz" aria-selected="false" tabindex="-1">測驗</button>
+    </div>
+  </nav>
 
   <section class="refs" aria-label="課綱與來源索引"><div>
+    <button class="read-all" id="show-all" type="button" aria-pressed="false">一次顯示全部</button>
   <h3>課綱與來源索引</h3>
   <p>本講義以《國防大學「中國大陸問題研究」課程規劃綱要（初稿）》第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。</p>
   <details><summary>開啟完整學術文獻與制度文件</summary>
@@ -522,16 +511,11 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
 const allBtn = document.querySelector('#show-all');
-const tabList = document.querySelector('[role="tablist"]');
-const narrowNavigation = window.matchMedia('(max-width: 1000px)');
-function updateTabOrientation() {
-  tabList.setAttribute('aria-orientation', narrowNavigation.matches ? 'horizontal' : 'vertical');
-}
-updateTabOrientation();
-narrowNavigation.addEventListener('change', updateTabOrientation);
+const chapterContent = document.querySelector('#chapter-content');
 let allMode = false, current = 0;
 
-function select(i, focus) {
+function select(i, focus, slide = false) {
+  const direction = slide ? Math.sign(i - current) : 0;
   current = i; allMode = false;
   allBtn.setAttribute('aria-pressed', 'false');
   allBtn.textContent = '一次顯示全部';
@@ -540,15 +524,17 @@ function select(i, focus) {
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
     panels[k].hidden = !on;
+    if (on && direction) panels[k].dataset.slide = direction > 0 ? 'forward' : 'backward';
+    else delete panels[k].dataset.slide;
   });
   const id = tabs[i].getAttribute('aria-controls').slice(2);
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-  if (focus) { tabs[i].focus(); panels[i].focus({preventScroll: true}); }
+  if (focus) tabs[i].focus({preventScroll: true});
   window.scrollTo({top: 0, behavior: 'instant'});
 }
 
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => select(i, true));
+  t.addEventListener('click', () => select(i, true, true));
   t.addEventListener('keydown', e => {
     const map = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1};
     if (e.key in map) { e.preventDefault(); select((i + map[e.key] + tabs.length) % tabs.length, true); }
@@ -557,12 +543,73 @@ tabs.forEach((t, i) => {
   });
 });
 
+function moveChapter(step) {
+  if (allMode) return false;
+  const next = current + step;
+  if (next < 0 || next >= tabs.length) return false;
+  select(next, false, true);
+  return true;
+}
+
+function gestureExcluded(target) {
+  return Boolean(target.closest('a, button, input, select, textarea, label, summary, .table-scroll'));
+}
+
+let swipe = null;
+function horizontalDistance(dx, dy, threshold) {
+  return Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy) * 1.3;
+}
+chapterContent.addEventListener('touchstart', event => {
+  swipe = null;
+  if (allMode || event.touches.length !== 1 || gestureExcluded(event.target)) return;
+  const touch = event.touches[0];
+  swipe = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+}, {passive: true});
+chapterContent.addEventListener('touchmove', event => {
+  if (!swipe) return;
+  if (event.touches.length !== 1) { swipe = null; return; }
+  const touch = event.touches[0];
+  if (touch.identifier !== swipe.id) { swipe = null; return; }
+  const dx = touch.clientX - swipe.x, dy = touch.clientY - swipe.y;
+  if (Math.abs(dy) >= 16 && Math.abs(dy) >= Math.abs(dx)) swipe = null;
+  else if (event.cancelable && horizontalDistance(dx, dy, 16)) event.preventDefault();
+}, {passive: false});
+chapterContent.addEventListener('touchend', event => {
+  if (!swipe) return;
+  const touch = [...event.changedTouches].find(item => item.identifier === swipe.id);
+  const start = swipe;
+  swipe = null;
+  if (!touch) return;
+  const dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+  if (horizontalDistance(dx, dy, 52) && moveChapter(dx < 0 ? 1 : -1) && event.cancelable) event.preventDefault();
+}, {passive: false});
+chapterContent.addEventListener('touchcancel', () => { swipe = null; }, {passive: true});
+
+let wheelDistance = 0, lastWheel = -Infinity, wheelTurned = false;
+chapterContent.addEventListener('wheel', event => {
+  if (allMode || event.ctrlKey || gestureExcluded(event.target) || !horizontalDistance(event.deltaX, event.deltaY, 1)) return;
+  const time = event.timeStamp;
+  if (time - lastWheel > 180) { wheelDistance = 0; wheelTurned = false; }
+  lastWheel = time;
+  if (event.cancelable) event.preventDefault();
+  if (wheelTurned) return;
+  const delta = event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 120 : 1);
+  if (Math.sign(wheelDistance) !== Math.sign(delta)) wheelDistance = 0;
+  wheelDistance += delta;
+  if (Math.abs(wheelDistance) >= 68) {
+    moveChapter(wheelDistance > 0 ? 1 : -1);
+    wheelTurned = true;
+  }
+}, {passive: false});
+
 allBtn.addEventListener('click', () => {
   allMode = !allMode;
   allBtn.setAttribute('aria-pressed', String(allMode));
   allBtn.textContent = allMode ? '回到分頁' : '一次顯示全部';
   if (allMode) {
-    panels.forEach(p => { p.hidden = false; });
+    panels.forEach(p => { p.hidden = false; delete p.dataset.slide; });
+    panels[current].focus({preventScroll: true});
+    window.scrollTo({top: 0, behavior: 'instant'});
     tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
   } else select(current, false);
 });
@@ -571,7 +618,11 @@ window.addEventListener('hashchange', () => {
   const i = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
   if (i > -1) select(i, false);
 });
-document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); select(1, true); });
+document.querySelector('.skip').addEventListener('click', e => {
+  e.preventDefault();
+  select(1, false);
+  panels[1].focus({preventScroll: true});
+});
 
 const start = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
 select(start > -1 ? start : 0, false);
