@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>社會溝通實驗室：核能選址決策模擬</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #edf2f3;
+  --surface: #fff;
+  --wash: #e0edf0;
+  --ink: #1a2c34;
+  --muted: #435963;
+  --navy: #17343f;
+  --accent: #145665;
+  --accent-deep: #0c414e;
+  --line: #9aafb7;
+  --warning: #805018;
+  --reject: #933c36;
+  --gutter: clamp(14px, 2.35vw, 34px);
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --display: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.72 var(--sans); line-break: strict; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p { margin: 0; }
+p + p { margin-top: .55em; }
+h1, h2, h3, h4 { line-height: 1.32; }
+h1 { font: 720 clamp(1.38rem, 3vw, 2.26rem)/1.25 var(--display); }
+h2 { font: 720 clamp(1.55rem, 3.15vw, 2.15rem)/1.28 var(--display); margin-bottom: .35em; }
+h3 { font-size: 1.13rem; }
+h4 { font-size: 1rem; }
+.muted { color: var(--muted); font-size: 1rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-deep); }
+button, input, select, textarea { font: inherit; }
+button {
+  min-height: 48px; border: 0; border-radius: 4px; background: var(--wash); color: var(--ink);
+  padding: 7px 13px; font-weight: 690; cursor: pointer; line-height: 1.35;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:hover:not(:disabled) { background: #cbdfe4; }
+button:active:not(:disabled) { background: #bdd4db; }
+.primary { background: var(--accent); color: var(--surface); }
+.primary:hover:not(:disabled), .primary:active:not(:disabled) { background: var(--accent-deep); }
+:focus-visible { outline: 3px solid #a45d24; outline-offset: 3px; }
+.shell {
+  width: min(100%, 1640px); margin-inline: auto; padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+.appbar { background: var(--navy); color: var(--surface); }
+.appbar .shell { padding-top: 14px; padding-bottom: 14px; }
+main { padding-top: 23px; padding-bottom: 38px; padding-bottom: max(38px, env(safe-area-inset-bottom)); }
+.read { max-width: 52rem; margin-inline: auto; }
+.panel { background: var(--surface); border-radius: 5px; padding: clamp(16px, 2.5vw, 29px); }
+.stack { display: grid; gap: 12px; }
+.stack > p { margin-top: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px 10px; margin-top: 14px; align-items: center; }
+.brief { padding: 9px 14px; background: var(--paper); border-radius: 4px; }
+.brief summary { color: var(--accent); cursor: pointer; font-weight: 710; min-height: 39px; }
+.brief p { margin: 8px 0; max-width: 65ch; }
+.source-links { display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 1rem; }
+.callout { padding: 12px 15px; background: var(--wash); border-inline-start: 4px solid var(--accent); }
+#briefing > .callout { background: var(--navy); color: var(--surface); border: 0; padding: 15px 17px; }
+fieldset { margin: 14px 0 0; padding: 8px 10px 12px; border: 1px solid var(--line); min-width: 0; }
+legend { font-weight: 680; padding: 0 5px; max-width: 100%; }
+.scale { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.scale label, .choice {
+  display: flex; align-items: center; gap: 7px; background: var(--paper); border-radius: 4px;
+  font-weight: 650; cursor: pointer;
+}
+.scale label { justify-content: center; padding: 5px; min-height: 46px; }
+.scale label:has(input:checked), .choice:has(input:checked) { background: var(--wash); outline: 2px solid var(--accent); outline-offset: -2px; }
+input[type=radio] { accent-color: var(--accent); margin: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.choice { padding: 7px 10px; min-height: 46px; }
+.form-message { margin-top: 8px; color: var(--reject); }
+textarea, input[type=number] { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 7px 9px; border-radius: 4px; }
+textarea { width: 100%; min-height: 78px; resize: vertical; }
+input[type=number] { width: 100%; min-height: 48px; }
+.controls { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; margin-bottom: 11px; }
+.controls > div { display: flex; flex-wrap: wrap; gap: 4px 11px; align-items: baseline; }
+.controls h2 { margin: 0; }
+.stage { color: var(--accent); font-weight: 740; font-size: 1rem; white-space: nowrap; }
+.round-layout { display: grid; gap: 13px; min-width: 0; align-items: start; }
+.moderator { background: var(--wash); border-inline-start: 4px solid var(--accent); padding: 12px 15px; }
+.moderator h3 { color: var(--accent-deep); margin-bottom: 6px; }
+.moderator p { max-width: 75ch; font-size: 1.08rem; line-height: 1.6; }
+.moderator .prompt { color: var(--navy); font-weight: 690; }
+.reading-lock { margin-top: 8px; color: var(--warning); font-weight: 700; font-variant-numeric: tabular-nums; }
+.conversation { min-width: 0; }
+.play-controls { margin: 0 0 9px; }
+.role-jump { display: none; }
+.dialogue { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; align-items: start; }
+.speaker { min-width: 0; background: var(--surface); border-radius: 4px; }
+.speaker h3 { padding: 11px 11px 9px; background: #dbe8eb; color: var(--navy); }
+.speaker-body { padding: 12px 11px; display: grid; gap: 10px; align-content: start; min-height: 45px; }
+.speaker-entry p { font-size: 1.1875rem; line-height: 1.66; overflow-wrap: anywhere; }
+.speaker-entry.previous { background: var(--paper); padding: 7px 9px; }
+.speaker-entry.previous p { font-size: 1rem; color: var(--muted); margin-top: 5px; }
+.speaker-entry summary { color: var(--accent); cursor: pointer; font-size: 1rem; font-weight: 660; }
+.stance { font-weight: 720; color: var(--accent); }
+.stance[data-value="conditional"] { color: var(--warning); }
+.stance[data-value="reject"] { color: var(--reject); }
+.outcomes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+.tally { padding: 9px 11px; background: var(--surface); border-radius: 4px; }
+.tally strong { display: block; color: var(--accent-deep); font-size: 1.55rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow: auto; margin-top: 10px; border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; min-width: 770px; font-size: 1rem; background: var(--surface); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--wash); color: var(--navy); font-weight: 680; }
+tbody th { color: var(--ink); background: transparent; }
+td.score { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--accent-deep); }
+.risk-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.risk-fields label { display: grid; gap: 3px; font-weight: 670; }
+.self-risk { margin-top: 5px; color: var(--accent-deep); }
+.map-layout { display: grid; grid-template-columns: minmax(0,2.2fr) minmax(270px,1fr); gap: 13px; margin: 13px 0; align-items: start; }
+.map-figure { margin: 0; }
+.map-figure figcaption { margin: 5px 0 9px; }
+.map-canvas { overflow: auto; }
+.map-canvas svg { display: block; width: 100%; min-width: 640px; }
+.map-notes h4 { font-size: 1.08rem; margin: 13px 0 4px; color: var(--accent-deep); }
+.map-notes ul, .map-evidence ul { padding-left: 22px; margin: 5px 0 0; }
+.map-notes li + li, .map-evidence li + li { margin-top: 5px; }
+.map-evidence { margin-bottom: 10px; }
+.map-evidence p { margin-top: 3px; }
+.map-evidence li p { margin-top: 0; color: var(--muted); }
+.risk-details { margin: 10px 0 13px; }
+.risk-details summary { font-weight: 680; color: var(--accent); cursor: pointer; }
+@media (max-width: 1050px) {
+  .map-layout { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 920px) {
+  .dialogue { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 780px) {
+  .dialogue { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main { padding-top: 16px; }
+}
+@media (max-width: 510px) {
+  .dialogue { grid-template-columns: minmax(0,1fr); }
+  .scale label { flex-direction: column; }
+  .outcomes { gap: 5px; }
+  .tally { padding: 6px 7px; font-size: 1rem; }
+}
+@media (orientation: landscape) and (max-height: 620px) and (max-width: 1150px) {
+  .appbar .shell { padding-top: 8px; padding-bottom: 8px; }
+  h1 { font-size: clamp(1.22rem, 3vw, 1.58rem); }
+  h2 { font-size: 1.5rem; }
+  main { padding-top: 11px; }
+  .round-layout { grid-template-columns: minmax(185px, 30%) minmax(0,1fr); gap: 10px; }
+  .round-layout[data-reading="true"] .moderator { grid-column: 1 / -1; max-width: 56rem; }
+  .moderator { padding: 10px 11px; }
+  .moderator p { font-size: 1rem; }
+  .role-jump { display: flex; align-items: center; flex-wrap: nowrap; gap: 5px; overflow-x: auto; padding: 1px 4px 7px; margin: 0 0 5px -4px; }
+  .role-jump button { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 5px 9px; font-size: 1rem; }
+  .dialogue {
+    display: flex; flex-wrap: nowrap; align-items: flex-start; min-width: 0;
+    overflow-x: auto; scroll-snap-type: x proximity; padding: 1px 2px 8px;
+  }
+  .speaker { flex: 0 0 64%; min-width: min(218px, 90%); max-width: 330px; scroll-snap-align: start; }
+  .speaker-entry p { font-size: 1.125rem; }
+  .panel.read { padding: 14px 17px; }
+}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="shell"><h1>社會溝通實驗室：核能選址決策模擬</h1></div></header>
+<main class="shell">
+  <section id="briefing" data-view class="panel read stack" aria-labelledby="brief-title">
+    <h2 id="brief-title" tabindex="-1">背景說明</h2>
+    <p class="callout">2030 年，虛構的沿海地區正審議是否興建一座核電廠。請閱讀臺灣與東亞的背景資料，再以自己的立場參與。候選地點、政府優惠及後續事件都是教學情境設定。</p>
+    <div class="stack" id="briefings"></div>
+    <div><button type="button" class="primary" id="to-pre">閱讀完畢，開始五題前測</button></div>
+  </section>
+  <section id="pre" data-view class="panel read" hidden aria-labelledby="pre-title">
+    <h2 id="pre-title" tabindex="-1">確認自身立場</h2>
+    <p class="muted">第 1–4 題為 1＝非常不同意、7＝非常同意。第 5 題請選目前的選址立場。</p>
+    <form id="pre-form"><div id="pre-items"></div><div class="actions"><button class="primary" type="submit">送出前測，進入討論</button></div></form>
+  </section>
+  <section id="discussion" data-view hidden aria-labelledby="discussion-title">
+    <div class="controls"><div><p class="stage" id="round-progress"></p><h2 id="discussion-title" tabindex="-1"></h2></div><p class="muted" id="turn-progress" aria-live="polite"></p></div>
+    <div class="round-layout" id="round-layout">
+      <div class="moderator"><h3>AI 桌長</h3><p id="stimulus"></p><p class="prompt" id="desk-question"></p><p class="reading-lock" id="reading-lock" hidden>請閱讀資訊，<span id="reading-seconds" role="timer">10 秒</span>後開始對話。</p></div>
+      <div class="conversation" id="conversation" hidden>
+    <div class="actions play-controls" id="play-controls">
+      <button type="button" id="pause">暫停</button>
+      <button type="button" id="next-turn">下一位</button>
+      <button type="button" id="show-all">顯示本輪全部</button>
+    </div>
+    <nav class="role-jump" id="role-jump" aria-label="跳至代表發言"></nav>
+    <div class="dialogue" id="dialogue" tabindex="0" aria-label="五位代表並列對話"></div>
+    <div class="actions" id="next-actions" hidden><button type="button" class="primary" id="next-round"></button></div>
+      </div>
+    </div>
+  </section>
+  <section id="mid" data-view class="panel read" hidden aria-labelledby="mid-title">
+    <h2 id="mid-title" tabindex="-1">開場討論後確認立場</h2>
+    <p class="muted" id="baseline-position"></p>
+    <form id="mid-form">
+      <fieldset><legend>聽完五位代表的開場，你現在怎麼看這項議案？</legend><div class="choices" id="mid-choices"></div></fieldset>
+      <div class="actions"><button class="primary" type="submit">確認立場，開始五輪資訊刺激</button></div>
+    </form>
+  </section>
+  <section id="risk" data-view class="panel read" hidden aria-labelledby="risk-title">
+    <h2 id="risk-title" tabindex="-1">五輪後的風險評估</h2>
+    <p class="muted">依你目前的判斷填入 0–100 分。0 代表極低，100 代表極高。</p>
+    <form id="risk-form">
+      <fieldset><legend>如果推動這項核電廠議案，你認為各項風險有多高？</legend><div class="risk-fields" id="risk-fields"></div></fieldset>
+      <div class="actions"><button class="primary" type="submit">送出風險，確認最終立場</button></div>
+    </form>
+  </section>
+  <section id="final" data-view class="panel read" hidden aria-labelledby="final-title">
+    <h2 id="final-title" tabindex="-1">確認最終立場</h2>
+    <p class="callout">議案為興建虛構沿海候選區的核電廠。興建前須依法通過核安、地質、環評、疏散及廢料處置相關審查；你也可以提出額外條件。</p>
+    <p id="self-before" class="muted" style="margin-top:9px"></p>
+    <form id="final-form">
+      <fieldset><legend>你是否接受興建方案？</legend><div class="choices" id="final-choices"></div></fieldset>
+      <div class="stack" style="margin-top:9px"><label for="final-reason" id="reason-label">理由（選填）</label><textarea id="final-reason" name="reason" rows="2" maxlength="500"></textarea></div>
+      <p class="form-message" id="ballot-error" role="status"></p>
+      <div class="actions"><button class="primary" type="submit">確定立場，查看五位代表的結果</button></div>
+    </form>
+  </section>
+  <section id="result" data-view hidden aria-labelledby="result-title">
+    <h2 id="result-title" tabindex="-1">五位代表的立場與關懷</h2>
+    <p class="muted">整理五位模擬代表的開場與五輪發言。受測者本人的表決另列。</p>
+    <div class="outcomes" id="tally"></div>
+    <p class="callout" id="outcome"></p>
+    <div class="map-layout">
+      <figure class="map-figure panel" aria-labelledby="map-heading">
+        <h3 id="map-heading">代表與議題的連線圖</h3>
+        <figcaption class="muted">線表示代表明確提出或支持該主題。可點代表或主題看對應發言。</figcaption>
+        <div id="discussion-map" class="map-canvas" tabindex="0" aria-label="可橫向捲動的立場關聯圖"></div>
+        <div class="actions"><button id="map-reset" type="button" disabled>清除選取</button><button id="map-save" type="button">下載關聯圖 SVG</button></div>
+      </figure>
+      <aside class="panel map-notes" aria-labelledby="map-summary-heading">
+        <h3 id="map-summary-heading">五人的共通與分歧</h3>
+        <h4>共同關懷</h4>
+        <p>五位代表都談到專款與獨立查核、補償與申訴、疏散實測、替代方案比較，以及民生備援。環境倡議者另明確提出核廢料的長期責任。</p>
+        <h4>共同排斥</h4>
+        <ul>
+          <li>查核、疏散與備援條件未確認就直接興建。最終沒有代表無條件支持。</li>
+          <li>只讓所有權人取得補償或申訴資格。五位都把租戶與漁民納入討論。</li>
+          <li>跳過用同一套標準比較核電、儲能與需求管理。五位都要求比較。</li>
+        </ul>
+        <h4>最後仍有分歧</h4>
+        <p>四位有條件接受，要求先驗證安全、程序或備援。環境倡議者仍主張不興建，理由包括淹水、廢料責任及替代方案未完成比較。</p>
+      </aside>
+    </div>
+    <section id="map-evidence" class="panel map-evidence" hidden aria-labelledby="map-evidence-title">
+      <h3 id="map-evidence-title"></h3><p id="map-evidence-note"></p><ul id="map-quotes"></ul>
+    </section>
+    <details class="risk-details">
+      <summary>查看五位代表的風險分數與接受條件</summary>
+      <div class="table-scroll" tabindex="0" aria-label="可橫向捲動的風險與立場表">
+      <table><thead><tr><th scope="col">代表</th><th scope="col">開場 → 最終立場</th><th scope="col">地理</th><th scope="col">政治</th><th scope="col">國際</th><th scope="col">戰爭</th><th scope="col">條件或理由</th></tr></thead><tbody id="results-body"></tbody></table>
+    </div>
+      <p class="muted" style="margin:8px 0 13px">風險欄為最後一輪的 0–100 情境評分，括號為相較開場的變動。</p>
+    </details>
+    <div class="panel"><h3>我的風險評估與立場軌跡</h3><p id="self-stance"></p><p class="self-risk" id="self-risk"></p><p id="self-condition"></p></div>
+    <div class="actions"><button type="button" id="export">下載本場次 JSON</button><button type="button" id="export-csv">下載本場次 CSV</button><button type="button" id="restart">開始新場次</button></div>
+  </section>
+</main>
+<noscript><p class="shell">請啟用 JavaScript，以閱讀背景和進行離線實驗流程。</p></noscript>
+<script>
+'use strict';
+const SOURCE = {
+  faults: ['地礦中心｜臺灣活動斷層', 'https://fault.gsmma.gov.tw/'],
+  epz: ['核安會｜核子事故緊急應變計畫', 'https://www.nusc.gov.tw/保安應變/政府平時準備/應變整備/輻災應變相關計畫/核子事故緊急應變計畫--5_43_155_5442_893.html'],
+  vote: ['中選會｜全國性公民投票選舉資料庫', 'https://db.cec.gov.tw/Referendum?type=National'],
+  cbam: ['歐盟執委會｜CBAM 適用產業', 'https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-definitive-regime_en'],
+  re100: ['The Climate Group｜RE100 技術指引', 'https://www.theclimategroup.org/re100/technical-guidance'],
+  ukraine: ['IAEA｜烏克蘭核安與保安報告', 'https://www.iaea.org/sites/default/files/documents/nuclear-safety-security-and-safeguards-in-ukraine-feb-2023.pdf#page=18'],
+  onkalo: ['Posiva｜ONKALO 最終處置', 'https://www.posiva.fi/en/index/finaldisposal.html'],
+  france: ['IEA｜France 2021 能源政策檢視', 'https://www.iea.org/files/7b3b4b9d-6db3-4dcf-a0a5-a9993d7dd1d6/France2021.pdf#page=55'],
+  onagawa: ['IAEA｜女川核電廠訪查報告', 'https://www.iaea.org/sites/default/files/iaeamissiononagawa.pdf#page=53'],
+  fukushima: ['IAEA｜福島第一核電廠事故應變', 'https://www.iaea.org/sites/default/files/govinf2011-8.pdf'],
+  germany: ['德國聯邦環境部｜核電廠現況', 'https://www.bundesumweltministerium.de/themen/nukleare-sicherheit/aufsicht-ueber-atomkraftwerke/atomkraftwerke-in-deutschland'],
+};
+const BRIEFINGS = [
+  {
+    tab:'地理與地質', title:'活動斷層、海嘯與疏散', sources:['faults','epz'],
+    paragraphs:[
+      '臺灣位於環太平洋地震帶，地質調查須從板塊活動進一步落到基地條件。山腳與恆春斷層是官方列出的活動斷層例子。沿海基地還需評估海嘯、淹水與複合災害，僅靠斷層距離無法判定安全。',
+      '核安會公布的核一、核二、核三緊急應變計畫區（EPZ）為 8 公里。這是事前整備範圍。模擬另用 8 至 30 公里做疏散壓力測試，30 公里屬教學假設。人口密度、道路與收容容量會影響撤離，災時防護須依事故及監測情況決定。',
+    ],
+  },
+  {
+    tab:'政治與民意', title:'鄰避、分配與中央地方關係', sources:['vote'],
+    paragraphs:[
+      '全國利益與地方代價分配不均時，居民可能支持一項能源政策卻反對在鄰近地區設址。中央與地方需協調政策、地方治理與民眾防護。議會、選區動員、公開程序和補償如何分配，會影響方案能否得到信任。',
+      '臺灣核能公投曾處理不同命題。2018 年廢除發電設備停機期限條文案通過，2021 年重啟核四案與 2025 年核三繼續運轉案未通過，2026 年廢除非核家園能源政策案通過。各案問法及決策層級不同，選址仍須個別評估。',
+    ],
+  },
+  {
+    tab:'國際與供應鏈', title:'供電品質、碳標準與燃料來源', sources:['cbam','re100','onkalo'],
+    paragraphs:[
+      '半導體製造重視連續供電、電能品質和低碳採購。核能可作為低碳供電選項之一。RE100 指向再生電力，核能不計入 RE100 再生電力目標。歐盟 CBAM 涵蓋特定水泥、鋼鐵、鋁、肥料、電力及氫等進口品，半導體面對的碳壓力亦來自客戶採購和供應鏈碳揭露。',
+      '核燃料採購涉及長期交付與供應來源多元化。用過核燃料的暫存、跨境安排及最終處置各有長期責任與政治協商。國外深層處置經驗可供比較，仍須驗證本地地質、程序與監管條件。',
+    ],
+  },
+  {
+    tab:'戰爭與國安', title:'能源韌性與民用設施安全', sources:['ukraine'],
+    paragraphs:[
+      'IAEA 在烏俄戰爭期間以札波羅熱核電廠為例，指出核設施的實體完整、運轉人員、外部電力、輻射監測與應變能力均須維持。運轉或停機的民用設施都要保有安全運作條件。',
+      '台海情境中，封鎖可能擾動海運天然氣到貨。核燃料換料週期可減少對短期到貨的依賴，仍需海外採購及安全運維。飛彈威脅與臨時停機會使大型集中設施及電網承受額外風險。方案比較同時納入分散式電力、儲能和需求管理。',
+    ],
+  },
+];
+const ACTORS = [
+  {
+    "id": "resident",
+    "turns": [
+      {
+        "text": "我現在反對。產業談的是供電，落在我們身上的是疏散和生計。先請地方政府說明，沒有車的住戶遇到緊急狀況，誰來接？",
+        "stance": "reject",
+        "risks": [
+          82,
+          77,
+          46,
+          70
+        ]
+      },
+      {
+        "text": "有接駁經費、也肯讓第三方查帳，我願意談條件。地方政府如果接手，就要把誰負責、經費何時到位，以及未履約怎麼辦寫清楚。",
+        "stance": "conditional",
+        "risks": [
+          78,
+          64,
+          46,
+          70
+        ]
+      },
+      {
+        "text": "漁民、承租戶和沒設籍的常住者都在承擔影響，不能只找地主談。我也同意環保團體的要求，應公開比較原案和替代方案。",
+        "stance": "conditional",
+        "risks": [
+          78,
+          62,
+          45,
+          70
+        ]
+      },
+      {
+        "text": "獨立審查說淹水範圍還不確定，我此刻反對通過。請把長者和行動不便者納入實地疏散演練，演練未達標就暫停審查。",
+        "stance": "reject",
+        "risks": [
+          88,
+          67,
+          45,
+          72
+        ]
+      },
+      {
+        "text": "科技業的長期購電承諾值得列入比較。用同一把尺算核電、儲能和用電調度的成本，並查清楚低碳合約與再生能源憑證各能證明什麼。",
+        "stance": "reject",
+        "risks": [
+          88,
+          65,
+          43,
+          72
+        ]
+      },
+      {
+        "text": "韌性研究員提醒我們，供應中斷時診所和收容點都不能停。我有條件接受，前提是分散備援和疏散演練都通過，未達標就停止推進。",
+        "stance": "conditional",
+        "risks": [
+          85,
+          60,
+          43,
+          81
+        ]
+      }
+    ],
+    "condition": "先納入漁民、租戶與常住者的補償和申訴權；完成獨立查核、長者實地疏散演練及診所與收容點的分散備援驗證，未達標不得推進。",
+    "name": "在地居民代表"
+  },
+  {
+    "id": "industry",
+    "turns": [
+      {
+        "text": "我支持興建。我們需要可預期的供電與低碳採購，但投資評估也要算入工期延誤和替代方案。",
+        "stance": "approve",
+        "risks": [
+          46,
+          49,
+          38,
+          45
+        ]
+      },
+      {
+        "text": "交通補助和獨立稽核可以降低風險，但請把撥款期限、責任機關及未履約的處置寫入公開承諾。",
+        "stance": "approve",
+        "risks": [
+          44,
+          41,
+          38,
+          45
+        ]
+      },
+      {
+        "text": "居民代表提到租戶與漁民，我同意納入資格和申訴。若協議只保障所有權人，我改為有條件接受。",
+        "stance": "conditional",
+        "risks": [
+          44,
+          54,
+          39,
+          45
+        ]
+      },
+      {
+        "text": "淹水範圍仍有不確定性。我接受先做包含長者的撤離演練，並公開查核結果；未通過就暫停。",
+        "stance": "conditional",
+        "risks": [
+          65,
+          53,
+          40,
+          45
+        ]
+      },
+      {
+        "text": "業者可承諾長約採購穩定低碳電力，但不能拿來當再生能源憑證。我同意與儲能、需求管理同表比成本。",
+        "stance": "conditional",
+        "risks": [
+          65,
+          49,
+          30,
+          45
+        ]
+      },
+      {
+        "text": "同意韌性研究員的提醒：要驗證關鍵服務的分散備援。若撤離、備援或成本比較不過關，長約也不應生效。",
+        "stance": "conditional",
+        "risks": [
+          58,
+          45,
+          33,
+          58
+        ]
+      }
+    ],
+    "condition": "有條件接受。獨立查核須確認撤離演練與分散備援達標，公開與儲能、需求管理的同基準成本比較，並保障受影響者的申訴權。任何條件未成就即暫停，採購長約不生效。",
+    "name": "科技業代表"
+  },
+  {
+    "id": "government",
+    "turns": [
+      {
+        "text": "先比較這個候選址與其他供電路徑。居民若必須承擔額外風險，縣府要先說明可提供哪些保障，以及誰負責到底。",
+        "stance": "conditional",
+        "risks": [
+          72,
+          71,
+          53,
+          65
+        ]
+      },
+      {
+        "text": "中央願出資應急交通與獨立稽核，值得納入評估。縣府會要求書面載明撥款期限、稽核公開與違約處理。",
+        "stance": "conditional",
+        "risks": [
+          70,
+          60,
+          51,
+          65
+        ]
+      },
+      {
+        "text": "同意把租戶、漁民與實際工作者納入補償與申訴程序，也接受環境團體要求，把替代方案放在同一張比較表。",
+        "stance": "conditional",
+        "risks": [
+          70,
+          66,
+          50,
+          65
+        ]
+      },
+      {
+        "text": "獨立審查指出淹水仍有不確定性。現階段我反對興建，等長者、居家照護者與接送單位完成實際疏散測試再議。",
+        "stance": "reject",
+        "risks": [
+          88,
+          72,
+          49,
+          66
+        ]
+      },
+      {
+        "text": "產業長約增加採購的可預期性。請分開列出碳認證、儲能與需求管理成本；疏散門檻仍須先過，我維持反對。",
+        "stance": "reject",
+        "risks": [
+          87,
+          69,
+          41,
+          66
+        ]
+      },
+      {
+        "text": "演練顯示醫療與供水需要分散備援。我改為有條件接受，把備援、疏散實測和獨立複查列為門檻，任一未過即暫停。",
+        "stance": "conditional",
+        "risks": [
+          84,
+          54,
+          42,
+          78
+        ]
+      }
+    ],
+    "condition": "中央與地方先以書面確定撥款和權責，納入租戶、漁民及實際工作者的補償與申訴權。須完成長者疏散實測，驗證醫療及供水備援，並公開獨立複查；任一項未達門檻即暫停。",
+    "name": "地方政府代表"
+  },
+  {
+    "id": "environment",
+    "turns": [
+      {
+        "text": "我反對興建。沿海淹水和核廢料的長期責任還說不清。供電有壓力，我同意先比較節電、儲能和分散電源的成本及交付速度。",
+        "stance": "reject",
+        "risks": [
+          83,
+          72,
+          51,
+          69
+        ]
+      },
+      {
+        "text": "政府願意編列緊急交通經費並接受獨立查核，我支持這兩項措施。請公開預算、查核報告和未達標時的停案程序，我目前仍反對興建。",
+        "stance": "reject",
+        "risks": [
+          77,
+          64,
+          51,
+          68
+        ]
+      },
+      {
+        "text": "居民代表提到租戶和漁民的損失，應納入給付範圍，也要有申訴管道。我希望他們能在定案前檢視替代方案和補償條件。",
+        "stance": "reject",
+        "risks": [
+          77,
+          61,
+          51,
+          68
+        ]
+      },
+      {
+        "text": "獨立審查仍無法排除淹水疑慮。我支持找長者和照顧者參加實地疏散演練，並公開可核對的結果。演練達標後也要審查長期廢料責任。",
+        "stance": "reject",
+        "risks": [
+          85,
+          61,
+          51,
+          68
+        ]
+      },
+      {
+        "text": "低碳合約有助於估算需求。請把核電、儲能與需求管理放在相同供電標準下比較，列出成本、交付時程和廢料費用，再決定是否採用。",
+        "stance": "reject",
+        "risks": [
+          85,
+          60,
+          42,
+          68
+        ]
+      },
+      {
+        "text": "演練說明基本服務需要分散式備援。我支持先投入這部分。現有資料仍未排除淹水與廢料疑慮，替代方案也尚未比完，我投不興建。",
+        "stance": "reject",
+        "risks": [
+          83,
+          59,
+          43,
+          73
+        ]
+      }
+    ],
+    "condition": "現階段不興建。待獨立審查、疏散實測、長期廢料責任與同基準替代方案比較公開後再議。",
+    "name": "環境倡議者"
+  },
+  {
+    "id": "resilience",
+    "turns": [
+      {
+        "text": "我有條件接受。核電可提供穩定電力，但選址評估也要比較不同供電組合在中斷時，能否維持醫療、供水與通訊。",
+        "stance": "conditional",
+        "risks": [
+          65,
+          62,
+          58,
+          78
+        ]
+      },
+      {
+        "text": "中央願出疏散交通經費、安排獨立查核，我支持列入條件。請把撥款期限、查核結果與未達標時的處理方式寫入承諾。",
+        "stance": "conditional",
+        "risks": [
+          62,
+          55,
+          58,
+          77
+        ]
+      },
+      {
+        "text": "居民要求納入漁民與租戶，我同意。平時未被列入通報和申訴的人，停電時也容易被漏掉。替代方案應接受同等檢驗。",
+        "stance": "conditional",
+        "risks": [
+          63,
+          59,
+          56,
+          77
+        ]
+      },
+      {
+        "text": "淹水估算還不穩定，我反對現階段興建。建議請長者及照護者參與疏散演練，公布測試結果後，再判斷選址能否通過。",
+        "stance": "reject",
+        "risks": [
+          78,
+          61,
+          56,
+          82
+        ]
+      },
+      {
+        "text": "低碳契約能降低部分供應鏈壓力，我認同產業代表的需求。但應以相同供電標準比較核電、儲能與需量管理的成本。",
+        "stance": "reject",
+        "risks": [
+          78,
+          59,
+          46,
+          81
+        ]
+      },
+      {
+        "text": "演練顯示，醫療與供水的備援要另行驗證。我改為有條件接受：疏散、分散備援均須獨立查核，未達公開標準就暫停。",
+        "stance": "conditional",
+        "risks": [
+          76,
+          56,
+          45,
+          79
+        ]
+      }
+    ],
+    "condition": "完成含高齡者與照護者的疏散演練，並公開驗證醫療、供水、通訊的分散備援。未達標則暫停程序，重新比較核電、儲能與需量管理等方案。",
+    "name": "能源韌性研究員"
+  }
+];
+const MODERATOR = [
+  {
+    "title": "開場｜先說立場",
+    "stimulus": "研議中的議案是二〇三〇年在虛構的沿海候選區興建核電廠。興建須先完成法定審查。請各位說明目前立場與最重視的判斷依據。",
+    "question": "依目前掌握的資訊，你支持興建、不興建，還是有條件接受？"
+  },
+  {
+    "title": "刺激一｜政府優惠與監督",
+    "stimulus": "中央政府擬提供緊急疏散交通專款與演練經費，並委託獨立機構定期稽核。提案尚未寫明承諾如何落實、經費何時到位、未履行時怎麼處理。",
+    "question": "這些配套是否改變你的立場？哪項承諾必須先有明確的履行機制？"
+  },
+  {
+    "title": "刺激二｜地方需求與申訴",
+    "stimulus": "居民、漁民及租戶要求納入補償與參與資格，並設置申訴管道。環境團體也要求公開替代方案，以同一套標準比較不同供電選項。",
+    "question": "納入受影響群體與替代方案後，你是否改變立場？還有哪些條件未處理？"
+  },
+  {
+    "title": "刺激三｜淹水與疏散演練",
+    "stimulus": "獨立審查認為候選區淹水評估仍有不確定性，建議發照前辦理實地疏散演練。演練須納入高齡居民，並公開是否達到預先約定的標準。",
+    "question": "這份審查結果如何影響你的立場？演練未達標時，你主張怎麼處理？"
+  },
+  {
+    "title": "刺激四｜供電方案與成本",
+    "stimulus": "產業代表提出長期穩定低碳電力採購構想。低碳供電與再生能源憑證的資格是兩回事，評估也須同步比較儲能與需求管理的成本和供電成效。",
+    "question": "把供電成效與替代成本放在一起比較後，你是否改變立場？"
+  },
+  {
+    "title": "刺激五｜中斷情境與備援",
+    "stimulus": "供應中斷桌上演練把焦點放在醫療、供水等基本服務的持續性。議案可納入分散式備援與定期檢討，並約定必要條件未達成時暫停推進。",
+    "question": "在中斷與備援條件下，你最後是否支持興建？哪些條件須先達成？"
+  }
+];
+const VERSION = 'nuclear-siting/deliberation-2.2';
+const READING_MS = 10000;
+const STANCES = { approve:'支持興建', reject:'不興建', conditional:'有條件接受' };
+const RISK_LABELS = ['地理風險','政治與社會衝突風險','國際與供應鏈風險','戰爭與能源中斷風險'];
+const PRE_QUESTIONS = [
+  '如經獨立地質與核安審查且資訊公開，我相信可客觀判斷核電廠選址是否安全。',
+  '即使候選區靠近我的生活圈，若疏散演練達標，我願意把選址列入考慮。',
+  '若核廢料最終處置的責任及經費未明，我傾向暫緩興建。',
+  '為在區域供應中斷時維持基本用電，即使成本較高，我也支持保留多種能源與分散備援。',
+];
+const ORDERS = [
+  ['resident','industry','government','environment','resilience'],
+  ['government','resident','industry','environment','resilience'],
+  ['resident','industry','government','environment','resilience'],
+  ['resilience','resident','industry','government','environment'],
+  ['industry','resident','government','environment','resilience'],
+  ['resilience','resident','industry','government','environment'],
+];
+const get = id => document.getElementById(id);
+const now = () => new Date().toISOString();
+const points = score => score > 0 ? `+${score}` : String(score);
+let timer = null;
+let state = newState();
+
+function newState() {
+  return { id:`siting-${Date.now().toString(36)}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`,
+    createdAt:now(), stage:'briefing', pre:null, openingPosition:null,
+    round:0, shown:0, paused:false, readUntil:null, risks:null, final:null, trace:[], data:null };
+}
+function record(type, details={}) {
+  state.trace.push({ seq:state.trace.length+1, at:now(), type, ...details });
+}
+function show(view) {
+  state.stage = view;
+  document.querySelectorAll('[data-view]').forEach(section=>{ section.hidden = section.id !== view; });
+  const heading = get(view === 'briefing' ? 'brief-title' : view+'-title');
+  heading.focus();
+}
+function buildChoices(name) {
+  return Object.entries(STANCES).map(([code,label])=>
+    `<label class="choice"><input type="radio" name="${name}" value="${code}" required>${label}</label>`
+  ).join('');
+}
+function initFields() {
+  get('briefings').innerHTML = BRIEFINGS.map((brief,index)=>
+    `<details class="brief"${index===0 ? ' open' : ''}><summary>${brief.title}</summary>${brief.paragraphs.map(text=>`<p>${text}</p>`).join('')}<div class="source-links">${brief.sources.map(id=>`<a href="${SOURCE[id][1]}" target="_blank" rel="noopener noreferrer">${SOURCE[id][0]}</a>`).join('')}</div></details>`
+  ).join('');
+  get('pre-items').innerHTML = PRE_QUESTIONS.map((text,index)=>{
+    const number = index+1;
+    const options = Array.from({length:7},(_,item)=>`<label><input type="radio" name="q${number}" value="${item+1}" required>${item+1}</label>`).join('');
+    return `<fieldset><legend>${number}. ${text}</legend><div class="scale">${options}</div></fieldset>`;
+  }).join('') + `<fieldset><legend>5. 目前你是否接受在虛構沿海候選區興建核電廠？</legend><div class="choices">${buildChoices('position')}</div></fieldset>`;
+  get('mid-choices').innerHTML = buildChoices('position');
+  get('final-choices').innerHTML = buildChoices('position');
+  get('risk-fields').innerHTML = RISK_LABELS.map((label,index)=>
+    `<label for="score-${index}">${label}<input type="number" id="score-${index}" name="score${index}" min="0" max="100" step="1" inputmode="numeric" required></label>`
+  ).join('');
+}
+function formPosition(form) {
+  const value = form.get('position');
+  return Object.hasOwn(STANCES,value) ? value : null;
+}
+
+function submitPre(event) {
+  event.preventDefault();
+  if (state.stage !== 'pre') return;
+  const form = new FormData(event.currentTarget);
+  const likert = PRE_QUESTIONS.map((_,index)=>Number(form.get(`q${index+1}`)));
+  const position = formPosition(form);
+  if (!position || !likert.every(value=>Number.isInteger(value) && value>=1 && value<=7)) return;
+  state.pre = { likert, position };
+  record('pretest',state.pre);
+  beginRound(0);
+}
+
+function textElement(tag,text,className) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function buildLane(role,index) {
+  const lane = document.createElement('article');
+  lane.className = 'speaker';
+  lane.id = `lane-${role.id}`;
+  const title = textElement('h3',role.name);
+  title.id = `actor-${role.id}`;
+  lane.setAttribute('aria-labelledby',title.id);
+  lane.append(title);
+  const body = document.createElement('div');
+  body.className = 'speaker-body';
+  const current = role.turns[index];
+  const previous = role.turns[index-1];
+  const entry = document.createElement('div');
+  entry.className = 'speaker-entry';
+  entry.id = `current-${role.id}`;
+  entry.hidden = true;
+  entry.append(textElement('p',current.text));
+  body.append(entry);
+  if (previous) {
+    const earlier = document.createElement('details');
+    earlier.className = 'speaker-entry previous';
+    earlier.append(textElement('summary','上輪發言'),textElement('p',previous.text));
+    body.append(earlier);
+  }
+  lane.append(body);
+  return lane;
+}
+
+function clearTimer() {
+  if (timer !== null) clearTimeout(timer);
+  timer = null;
+}
+
+function beginRound(index) {
+  clearTimer();
+  state.round = index;
+  state.shown = 0;
+  state.paused = false;
+  const round = MODERATOR[index];
+  get('round-progress').textContent = index ? `第 ${index} 輪` : '開場討論';
+  get('discussion-title').textContent = round.title.replace(/^(?:開場|刺激[一二三四五])｜/,'');
+  get('stimulus').textContent = round.stimulus;
+  get('desk-question').textContent = round.question;
+  get('dialogue').replaceChildren(...ACTORS.map(role=>buildLane(role,index)));
+  get('round-layout').dataset.reading = 'true';
+  get('conversation').hidden = true;
+  get('pause').textContent = '暫停';
+  get('pause').setAttribute('aria-pressed','false');
+  get('dialogue').hidden = true;
+  get('play-controls').hidden = true;
+  get('next-actions').hidden = true;
+  get('next-turn').disabled = true;
+  get('turn-progress').textContent = '';
+  get('reading-lock').hidden = false;
+  record('moderator_stimulus',{ round:index, ...round });
+  show('discussion');
+  state.readUntil = performance.now()+READING_MS;
+  record('reading_lock_start',{ round:index, duration_ms:READING_MS });
+  updateReadingLock();
+}
+
+function updateReadingLock() {
+  if (state.stage !== 'discussion' || state.readUntil === null) return;
+  const remaining = state.readUntil-performance.now();
+  if (remaining <= 0) {
+    record('reading_lock_end',{ round:state.round, elapsed_ms:Math.round(READING_MS-remaining) });
+    state.readUntil = null;
+    get('reading-lock').hidden = true;
+    get('round-layout').dataset.reading = 'false';
+    get('conversation').hidden = false;
+    get('dialogue').hidden = false;
+    get('dialogue').scrollLeft = 0;
+    get('role-jump').scrollLeft = 0;
+    get('play-controls').hidden = false;
+    get('next-turn').disabled = false;
+    nextSpeaker();
+    return;
+  }
+  const seconds = Math.ceil(remaining/1000);
+  get('reading-seconds').textContent = `${seconds} 秒`;
+  timer = setTimeout(()=>{
+    timer = null;
+    updateReadingLock();
+  },Math.max(1,remaining-(seconds-1)*1000));
+}
+
+function queueSpeaker() {
+  if (state.stage !== 'discussion' || state.readUntil !== null || state.paused || state.shown >= ACTORS.length || timer !== null) return;
+  timer = setTimeout(()=>{
+    timer = null;
+    nextSpeaker();
+  },2400);
+}
+
+function nextSpeaker(schedule = true) {
+  if (state.stage !== 'discussion' || state.readUntil !== null || state.shown >= ACTORS.length) return;
+  clearTimer();
+  const id = ORDERS[state.round][state.shown];
+  const actor = ACTORS.find(role=>role.id===id);
+  get(`current-${id}`).hidden = false;
+  state.shown += 1;
+  get('turn-progress').textContent = `${state.shown} / 5 位代表已發言｜${actor.name}`;
+  record('role_turn',{ round:state.round, role:id, ...actor.turns[state.round] });
+  if (state.shown >= ACTORS.length) completeRound();
+  else if (schedule) queueSpeaker();
+}
+
+function completeRound() {
+  clearTimer();
+  get('play-controls').hidden = true;
+  get('next-actions').hidden = false;
+  const current = state.round;
+  const changed = current ? ACTORS.filter(role=>role.turns[current].stance !== role.turns[current-1].stance).map(role=>role.name) : [];
+  get('next-round').textContent = !current ? '確認立場'
+    : current < 5 ? `第 ${current+1} 輪` : '風險評估';
+  record('round_complete',{ round:current, changed_roles:changed });
+}
+
+function togglePause() {
+  if (state.stage !== 'discussion' || state.readUntil !== null || state.shown >= ACTORS.length) return;
+  state.paused = !state.paused;
+  get('pause').textContent = state.paused ? '繼續自動對話' : '暫停';
+  get('pause').setAttribute('aria-pressed',String(state.paused));
+  if (state.paused) clearTimer();
+  else queueSpeaker();
+  record(state.paused ? 'pause' : 'resume',{ round:state.round, shown:state.shown });
+}
+
+function showAll() {
+  if (state.stage !== 'discussion' || state.readUntil !== null || state.shown >= ACTORS.length) return;
+  record('show_round',{ round:state.round, shown_before:state.shown });
+  while (state.shown < ACTORS.length) nextSpeaker(false);
+}
+
+function nextRound() {
+  if (state.stage !== 'discussion' || state.shown !== ACTORS.length) return;
+  if (!state.round) {
+    get('baseline-position').textContent = `你在五題前測選擇「${STANCES[state.pre.position]}」。`;
+    show('mid');
+  } else if (state.round < 5) {
+    beginRound(state.round+1);
+  } else {
+    show('risk');
+  }
+}
+
+function submitMid(event) {
+  event.preventDefault();
+  if (state.stage !== 'mid') return;
+  const choice = formPosition(new FormData(event.currentTarget));
+  if (!choice) return;
+  state.openingPosition = choice;
+  record('opening_position',{ position:choice, changed:choice!==state.pre.position });
+  beginRound(1);
+}
+
+function submitRisk(event) {
+  event.preventDefault();
+  if (state.stage !== 'risk') return;
+  const form = new FormData(event.currentTarget);
+  const raw = RISK_LABELS.map((_,index)=>form.get(`score${index}`));
+  const scores = raw.map(Number);
+  if (raw.some(value=>value===null || value==='') || !scores.every(score=>Number.isInteger(score) && score>=0 && score<=100)) return;
+  state.risks = scores;
+  record('post_risk',{ scores });
+  get('self-before').textContent = `前測：${STANCES[state.pre.position]}　｜　開場後：${STANCES[state.openingPosition]}`;
+  show('final');
+}
+
+function submitFinal(event) {
+  event.preventDefault();
+  if (state.stage !== 'final') return;
+  const form = new FormData(event.currentTarget);
+  const choice = formPosition(form);
+  const reason = String(form.get('reason') || '').trim().slice(0,500);
+  if (!choice) return;
+  if (choice === 'conditional' && !reason) {
+    get('ballot-error').textContent = '請填一項你要求先滿足的條件。';
+    get('final-reason').focus();
+    return;
+  }
+  get('ballot-error').textContent = '';
+  state.final = { position:choice, reason, changedFromPre:choice!==state.pre.position, changedFromOpening:choice!==state.openingPosition };
+  record('final_position',state.final);
+  renderResults();
+  show('result');
+}
+
+function tally() {
+  const count = { approve:0, reject:0, conditional:0 };
+  for (const role of ACTORS) count[role.turns.at(-1).stance] += 1;
+  return count;
+}
+function tallySummary(count) {
+  const majority = Object.keys(STANCES).find(key=>count[key]>ACTORS.length/2);
+  if (!majority) return '五位代表未達過半共識，三種立場分開記錄。';
+  return majority === 'conditional'
+    ? '五位代表過半有條件接受。實地疏散、獨立查核與分散備援仍是待驗證條件，結果保留為條件式接受。'
+    : `五位代表的過半立場為「${STANCES[majority]}」。這是本桌的模擬表決結果。`;
+}
+function resultRow(role) {
+  const row = document.createElement('tr');
+  const before = role.turns[0];
+  const final = role.turns.at(-1);
+  const head = textElement('th',role.name);
+  head.scope = 'row';
+  const position = textElement('td',`${STANCES[before.stance]} → ${STANCES[final.stance]}`,'stance');
+  position.dataset.value = final.stance;
+  row.append(head,position,...final.risks.map((value,index)=>
+    textElement('td',`${value} (${points(value-before.risks[index])})`,'score')
+  ),textElement('td',role.condition));
+  return row;
+}
+const MAP_TOPICS = [
+  { id:'oversight', name:'專款承諾與獨立查核', color:'#146678', round:1,
+    actors:['resident','industry','government','environment','resilience'] },
+  { id:'equity', name:'補償資格與申訴', color:'#3c5971', round:2,
+    actors:['resident','industry','government','environment','resilience'] },
+  { id:'safety', name:'淹水與實地疏散', color:'#9e5030', round:3,
+    actors:['resident','industry','government','environment','resilience'] },
+  { id:'alternatives', name:'供電與替代方案成本', color:'#345da7', round:4,
+    actors:['resident','industry','government','environment','resilience'] },
+  { id:'backup', name:'基本服務與分散備援', color:'#276845', round:5,
+    actors:['resident','industry','government','environment','resilience'] },
+  { id:'waste', name:'核廢料長期責任', color:'#805018', round:0,
+    actors:['environment'] },
+];
+
+function discussionMap() {
+  const actorY = index => 106 + index*86;
+  const topicY = index => 77 + index*72;
+  const paths = MAP_TOPICS.flatMap((topic,index)=>
+    topic.actors.map(id=>{
+      const a = actorY(ACTORS.findIndex(role=>role.id===id));
+      const b = topicY(index);
+      return `<path data-map-actor="${id}" data-map-topic="${topic.id}" stroke="${topic.color}" d="M 254 ${a} C 330 ${a}, 400 ${b}, 476 ${b}"/>`;
+    })
+  ).join('');
+  const actors = ACTORS.map((actor,index)=>{
+    const y = actorY(index);
+    const last = actor.turns.at(-1).stance;
+    const description = `${STANCES[actor.turns[0].stance]} → ${STANCES[last]}`;
+    const stroke = last === 'reject' ? '#933c36' : '#805018';
+    return `<g class="map-node" data-map-type="actor" data-map-id="${actor.id}" role="button" tabindex="0" aria-pressed="false" aria-label="${actor.name}，${description}">
+      <rect x="24" y="${y-27}" width="230" height="54" rx="5" stroke="${stroke}"/>
+      <text x="139" y="${y-4}" class="map-label">${actor.name}</text>
+      <text x="139" y="${y+17}" class="map-small" fill="${stroke}">${description}</text>
+    </g>`;
+  }).join('');
+  const topics = MAP_TOPICS.map((topic,index)=>{
+    const y = topicY(index);
+    return `<g class="map-node" data-map-type="topic" data-map-id="${topic.id}" role="button" tabindex="0" aria-pressed="false" aria-label="${topic.name}，${topic.actors.length} 位代表">
+      <rect x="476" y="${y-27}" width="260" height="54" rx="5" stroke="${topic.color}"/>
+      <text x="606" y="${y-4}" class="map-label">${topic.name}</text>
+      <text x="606" y="${y+17}" class="map-small" fill="${topic.color}">${topic.actors.length} / ${ACTORS.length} 位代表</text>
+    </g>`;
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" role="group" aria-labelledby="map-svg-title map-svg-desc">
+    <title id="map-svg-title">核能選址：五位代表的立場與六項關懷</title>
+    <desc id="map-svg-desc">左側是五位代表與開場、最終立場，右側是六項主題。線表示對話中明確提出或支持的議題。</desc>
+    <style>
+      text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-anchor:middle;pointer-events:none}
+      .map-head{fill:#153641;font-size:17px;font-weight:700}
+      .map-label{fill:#1a2c34;font-size:19px;font-weight:700}
+      .map-small{font-size:15px}
+      .map-node{cursor:pointer}
+      .map-node rect{fill:#f5fafb;stroke-width:1.35}
+      .map-node:focus rect,.map-node[aria-pressed=true] rect{stroke-width:3.4}
+      .map-paths path{fill:none;stroke-width:1.8;opacity:.53}
+      .map-paths path[data-highlight=true]{opacity:1;stroke-width:3.2}
+      [data-muted=true]{opacity:.25}
+      .map-paths path[data-muted=true]{opacity:.1}
+    </style>
+    <rect width="100%" height="100%" rx="5" fill="#edf4f5"/>
+    <text class="map-head" x="139" y="31">代表｜開場 → 最終</text>
+    <text class="map-head" x="606" y="31">六項關懷｜提及人數</text>
+    <g class="map-paths" aria-hidden="true">${paths}</g>
+    ${actors}${topics}
+  </svg>`;
+}
+
+function initMap() {
+  const map = get('discussion-map');
+  map.innerHTML = discussionMap();
+  let selection = null;
+  const activate = node => {
+    const { mapType:type,mapId:id } = node.dataset;
+    selection = selection?.id === id ? null : { type,id };
+    renderMapSelection(selection);
+  };
+  map.addEventListener('click',event=>{
+    const node = event.target.closest('[data-map-type]');
+    if (node) activate(node);
+  });
+  map.addEventListener('keydown',event=>{
+    const node = event.target.closest('[data-map-type]');
+    if (!node || !['Enter',' '].includes(event.key)) return;
+    event.preventDefault();
+    activate(node);
+  });
+  get('map-reset').addEventListener('click',()=>{
+    selection = null;
+    renderMapSelection(selection);
+  });
+  get('map-save').addEventListener('click',()=>{
+    const blob = new Blob([discussionMap()],{type:'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '核能選址_五位代表立場與關懷.svg';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+}
+
+function writeEvidenceRow(label,topic,actor) {
+  const card = document.createElement('li');
+  card.append(textElement('strong',`${label}｜${topic.round ? `刺激 ${topic.round}` : '開場'}`));
+  card.append(textElement('p',`「${actor.turns[topic.round].text}」`));
+  return card;
+}
+
+function renderMapSelection(selection) {
+  const map = get('discussion-map');
+  const role = selection?.type === 'actor' ? ACTORS.find(actor=>actor.id===selection.id) : null;
+  const topic = selection?.type === 'topic' ? MAP_TOPICS.find(item=>item.id===selection.id) : null;
+  const actorIds = topic ? topic.actors : role ? [role.id] : [];
+  const topicIds = role ? MAP_TOPICS.filter(item=>item.actors.includes(role.id)).map(item=>item.id) : topic ? [topic.id] : [];
+  map.querySelectorAll('[data-map-type]').forEach(node=>{
+    const {mapType,mapId} = node.dataset;
+    node.setAttribute('aria-pressed',String(selection?.id===mapId));
+    node.dataset.muted = String(Boolean(selection) && !(mapType==='actor' ? actorIds : topicIds).includes(mapId));
+  });
+  map.querySelectorAll('[data-map-topic]').forEach(path=>{
+    const matched = actorIds.includes(path.dataset.mapActor) && topicIds.includes(path.dataset.mapTopic);
+    path.dataset.highlight = String(Boolean(selection) && matched);
+    path.dataset.muted = String(Boolean(selection) && !matched);
+  });
+  const evidence = get('map-evidence');
+  evidence.hidden = !selection;
+  get('map-reset').disabled = !selection;
+  if (!selection) return;
+
+  if (role) {
+    get('map-evidence-title').textContent = `${role.name}的發言依據`;
+    get('map-evidence-note').textContent = `最終立場：${STANCES[role.turns.at(-1).stance]}。${role.condition}`;
+    get('map-quotes').replaceChildren(...MAP_TOPICS.filter(item=>topicIds.includes(item.id)).map(item=>writeEvidenceRow(item.name,item,role)));
+  } else {
+    get('map-evidence-title').textContent = topic.name;
+    get('map-evidence-note').textContent = `在本桌腳本中，有 ${actorIds.length} 位代表明確提出或支持這項主題。`;
+    get('map-quotes').replaceChildren(...ACTORS.filter(actor=>actorIds.includes(actor.id)).map(actor=>writeEvidenceRow(actor.name,topic,actor)));
+  }
+}
+
+function renderResults() {
+  const counts = tally();
+  get('tally').innerHTML = Object.entries(counts).map(([key,value])=>`<div class="tally"><strong>${value} 票</strong>${STANCES[key]}</div>`).join('');
+  get('outcome').textContent = tallySummary(counts);
+  get('results-body').replaceChildren(...ACTORS.map(resultRow));
+  renderMapSelection(null);
+  const {pre,openingPosition,final,risks} = state;
+  get('self-stance').textContent = `前測「${STANCES[pre.position]}」 → 開場後「${STANCES[openingPosition]}」 → 最終「${STANCES[final.position]}」。相較前測${final.changedFromPre ? '已改變' : '相同'}，相較開場後${final.changedFromOpening ? '已改變' : '相同'}。`;
+  get('self-risk').textContent = risks.map((score,index)=>`${RISK_LABELS[index]} ${score} / 100`).join('　｜　');
+  get('self-condition').textContent = final.reason ? `我的${final.position==='conditional' ? '接受條件' : '理由'}：${final.reason}` : '';
+  record('results_view',{ simulated_tally:counts });
+  state.data = {
+    schema:VERSION, session_id:state.id, created_at:state.createdAt,
+    participant:{ pre_questions:PRE_QUESTIONS, pre, after_opening:openingPosition, final_risks:risks, final },
+    risk_dimensions:RISK_LABELS, simulated_table:{ generation:'offline LLM role and moderator outputs', moderator:MODERATOR, roles:ACTORS, tally:counts, theme_coding:MAP_TOPICS },
+    timeline:state.trace.slice(),
+  };
+}
+
+function csvCell(value) {
+  let text = value == null ? '' : String(value);
+  if (typeof value === 'string' && /^[\s\uFEFF]*[=+\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replaceAll('"','""') + '"';
+}
+function csvRecords(data) {
+  const part = data.participant;
+  const rows = [
+    ['session_id','record_type','role','round','stance','geography','politics','international','war','q1','q2','q3','q4','text_or_condition'],
+    [data.session_id,'participant','self','pre',part.pre.position,'','','','',...part.pre.likert,''],
+    [data.session_id,'participant','self','opening',part.after_opening,'','','','','','','','',''],
+    [data.session_id,'participant','self','final',part.final.position,...part.final_risks,'','','','',part.final.reason],
+  ];
+  for (const role of data.simulated_table.roles) {
+    role.turns.forEach((turn,index)=>rows.push([data.session_id,'simulated_role',role.id,index,turn.stance,...turn.risks,'','','','',turn.text]));
+    const last = role.turns.at(-1);
+    rows.push([data.session_id,'simulated_ballot',role.id,'final',last.stance,...last.risks,'','','','',role.condition]);
+  }
+  return '\uFEFF' + rows.map(row=>row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+function download(format) {
+  if (state.stage !== 'result' || !state.data) return;
+  const csv = format === 'csv';
+  const body = csv ? csvRecords(state.data) : JSON.stringify(state.data,null,2);
+  const blob = new Blob([body],{ type:csv ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${state.id}.${format}`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function restart() {
+  if (state.stage !== 'result' || !window.confirm('開始新的場次？本頁的作答會清除，已下載的資料會保留。')) return;
+  clearTimer();
+  state = newState();
+  ['pre-form','mid-form','risk-form','final-form'].forEach(id=>get(id).reset());
+  get('reason-label').textContent = '理由（選填）';
+  get('final-reason').required = false;
+  get('ballot-error').textContent = '';
+  record('session_start');
+  show('briefing');
+}
+function bind() {
+  initFields();
+  initMap();
+  const jump = get('role-jump');
+  jump.innerHTML = ACTORS.map(role=>`<button type="button" data-lane="${role.id}" aria-controls="lane-${role.id}">${role.name}</button>`).join('');
+  jump.addEventListener('click',event=>{
+    const button = event.target.closest('[data-lane]');
+    if (!button || state.stage !== 'discussion' || state.readUntil !== null) return;
+    get(`lane-${button.dataset.lane}`)?.scrollIntoView({ block:'nearest', inline:'start' });
+  });
+  get('to-pre').addEventListener('click',()=>{ if (state.stage === 'briefing') { record('pretest_open'); show('pre'); } });
+  get('pre-form').addEventListener('submit',submitPre);
+  get('mid-form').addEventListener('submit',submitMid);
+  get('risk-form').addEventListener('submit',submitRisk);
+  get('final-form').addEventListener('submit',submitFinal);
+  get('final-choices').addEventListener('change',event=>{
+    const required = event.target.value === 'conditional';
+    get('reason-label').textContent = required ? '你要求的接受條件（必填）' : '理由（選填）';
+    get('final-reason').required = required;
+    get('ballot-error').textContent = '';
+  });
+  get('pause').addEventListener('click',togglePause);
+  get('next-turn').addEventListener('click',()=>nextSpeaker());
+  get('show-all').addEventListener('click',showAll);
+  get('next-round').addEventListener('click',nextRound);
+  get('export').addEventListener('click',()=>download('json'));
+  get('export-csv').addEventListener('click',()=>download('csv'));
+  get('restart').addEventListener('click',restart);
+  record('session_start');
+}
+bind();
+</script>
+</body>
+</html>
