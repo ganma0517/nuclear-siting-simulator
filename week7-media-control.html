@@ -376,20 +376,20 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </div>
 </section>
 <section id="p-compare" class="panel" role="tabpanel" aria-labelledby="t-compare" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">四</p><div><h2>光電板檢修，三種查法</h2><p class="lede">內容農場怎麼吸引流量？「全校光電板都壞了」是真的嗎？誰要求地方媒體撤下報導？</p></div></header>
-  <p>以下為教學模擬，校名、貼文及紀錄皆為虛構。青河市與青河大學合作在校園屋頂裝設光電板。總務處公告，週五下午 2 至 4 點，只有圖書館屋頂的光電板因例行檢修暫停發電。校內其他光電板照常運轉。當天，學生看到三份材料。</p>
+  <header class="ph"><p class="pn">四</p><div><h2>水庫裝光電，會有「光電水」外溢嗎？</h2><p class="lede">同一則雨後影片，三種查法。查網站怎麼吸引點擊、水從哪裡來，以及誰要求撤下報導。</p></div></header>
+  <p>以下為教學模擬，水庫、貼文和紀錄皆為虛構。青河水庫在部分水面裝設浮動式光電板。一場大雨過後，社群流傳一段褐色水流的影片，有人稱它是「光電水」，聲稱水是從光電板流進水庫，再隨放流流到下游。</p>
 
   <article class="reading">
     <div><h3>甲　廣告網站的聳動標題</h3><small>查內容農場的線索</small></div>
-    <div><p>「校園光電板出狀況！下一間會是你的學校嗎？」頁面有多個廣告，沒有作者署名。同站另外三篇也用近似標題和段落，改的只有校名。正文沒交代哪一棟樓要檢修，也沒有附原始公告。</p></div>
+    <div><p>「水庫裝光電後，雨一來就外溢？下游居民看過來！」網頁有多個廣告，也沒有作者署名。網站另有幾篇幾乎一樣的文章，只換了水庫名稱。內文未附影片原始連結或水質報告。</p></div>
   </article>
   <article class="reading">
-    <div><h3>乙　班群轉傳的故障圖卡</h3><small>查核疑似偽訊息</small></div>
-    <div><p>圖卡寫「全校光電板都壞了，三天不能發電」，沒有附原始連結。拿總務處公告來比，只有圖書館屋頂的光電板暫停發電，時間是兩小時，原因是例行檢修。</p></div>
+    <div><h3>乙　群組轉傳的褐色水流影片</h3><small>查核「光電水外溢」的說法</small></div>
+    <div><p>影片字幕寫「光電板流出的水已經流到下游」，但沒有拍攝地點、日期或檢驗結果。畫面只看得到水呈褐色。要確認水是從哪裡來的，先找原始影片，再對照雨量、放流時間和採樣位置。</p></div>
   </article>
   <article class="reading">
     <div><h3>丙　從地方新聞網站消失的報導</h3><small>查誰要求下架</small></div>
-    <div><p>地方記者報導「光電板檢修封閉圖書館側門，部分學生到場才知道要改道」。下午 2 點報導可以開啟，3 點原網址失效。編輯出示可核對的市府新聞處來信，信中指名該篇報導並要求撤下。編採紀錄也記下收信後下架的時間。</p></div>
+    <div><p>地方記者追問水庫管理單位，能否公開雨後光電區和出水口的水質檢測。報導上線後，原網址一度可以開啟，後來失效。編輯出示可核對的市府來信，信中指名該篇報導並要求撤下。編採紀錄也記下收信後下架的時間。</p></div>
   </article>
 
   <div class="workspace">
@@ -398,28 +398,29 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
       <label for="target">想查哪一件事？</label>
       <select id="target" name="target">
         <option value="farm">甲的網站是否靠大量改寫吸引流量？</option>
-        <option value="claim">乙說全校光電板都壞了，真的嗎？</option>
+        <option value="claim">乙的影片能證明「光電水」流到下游嗎？</option>
         <option value="control">丙是否因市府要求而下架？</option>
       </select>
       <label for="evidence">你會先查哪份資料？</label>
       <select id="evidence" name="evidence" required>
         <option value="">選擇一項</option>
         <option value="site">同站多篇文章與它們引用的來源</option>
-        <option value="notice">總務處原始公告與後續更新</option>
+        <option value="notice">原始影片、採樣紀錄與水質檢驗</option>
         <option value="record">市府來信與編採下架紀錄</option>
       </select>
       <button type="submit">檢查證據</button>
     </form>
     <div class="case-feedback" aria-live="polite" aria-atomic="true">
       <h3 id="case-status">查證提示</h3>
-      <p id="case-answer">先決定你要查的是網站怎麼生產文章、消息是真是假，還是誰要求下架。</p>
+      <p id="case-answer">先決定你要查的是網站怎麼生產文章、影片能證明什麼，還是誰要求下架。</p>
     </div>
   </div>
   <details><summary>三種查法的解析</summary>
     <p><strong>甲　內容農場。</strong> 比較同站多篇文章的段落、署名與來源，比只看標題或廣告更能判斷有沒有大量套版、靠點擊賺流量的做法。個別文章是否正確，仍要逐篇查證。</p>
-    <p><strong>乙　偽訊息查核。</strong> 模擬情境中，總務處最新公告說圖書館屋頂設備因例行檢修暫停發電兩小時，其餘設備正常。圖卡把例行檢修說成故障，也誇大了範圍和時間。要判斷製作者是否故意誤導，還需要其他證據。</p>
+    <p><strong>乙　水質查核。</strong> 把「光電水」拆成兩個問題：水從哪裡來、水質有什麼變化。先核對影片的地點與日期，再比較雨前、雨後在光電區附近、沒有裝板的對照點，以及水庫出水口的水質。如果有板和無板的地方雨後都變濁，就要一併檢查降雨帶來的泥沙等解釋。若要追問是否影響民生飲水，還要查淨水場處理後的水質。</p>
     <p><strong>丙　新聞控制。</strong> 原網址失效只顯示報導不再能從該網址開啟。把市府來信指名的報導與編採紀錄對上，才能判斷這次下架與外部要求有關。</p>
-    <p>延伸討論：如果甲的網站也轉貼乙的圖卡，要各查哪份資料，才能判斷網站如何運作、圖卡內容是否屬實？</p>
+    <p>延伸討論：如果光電區附近和未裝板的地方都變濁，只有前者檢出某種物質，你還想查看哪些時間點或地點的資料？</p>
+    <p><a href="https://www.wra.gov.tw/cl.aspx?n=44994">水利署水庫水質資料</a>　<a href="https://link.springer.com/article/10.1007/s10201-022-00698-y">浮動式光電水質採樣研究</a></p>
   </details>
 
   <article class="research" aria-labelledby="research-title">
@@ -1359,10 +1360,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
     "Look for signs of a content farm"
   ],
   [
-    "查核疑似偽訊息",
-    "Fact-check possible misinformation"
-  ],
-  [
     "丙　從地方新聞網站消失的報導",
     "C. A story that disappeared from a local news site"
   ],
@@ -1399,10 +1396,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
     "Other articles on the site and their sources"
   ],
   [
-    "總務處原始公告與後續更新",
-    "The facilities office’s original notice and updates"
-  ],
-  [
     "市府來信與編採下架紀錄",
     "The city’s email and the newsroom’s removal log"
   ],
@@ -1413,10 +1406,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   [
     "查證提示",
     "Investigation prompt"
-  ],
-  [
-    "先決定你要查的是網站怎麼生產文章、消息是真是假，還是誰要求下架。",
-    "Decide whether you are checking how the site produces its articles, whether a claim is true, or who asked for a story to be removed."
   ],
   [
     "三種查法的解析",
@@ -1431,10 +1420,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
     "Compare the wording, bylines, and sources across several articles on the same site. This gives you more evidence of a template-driven hunt for clicks than a headline or ads alone. Each article’s accuracy still needs to be checked on its own."
   ],
   [
-    "乙　偽訊息查核。",
-    "B. Misinformation check."
-  ],
-  [
     "丙　新聞控制。",
     "C. News control."
   ],
@@ -1443,44 +1428,68 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
     "A broken link shows that the story is no longer accessible at that address. Match the article named in the city’s email with the newsroom’s log to establish whether the removal followed an outside request."
   ],
   [
-    "延伸討論：如果甲的網站也轉貼乙的圖卡，要各查哪份資料，才能判斷網站如何運作、圖卡內容是否屬實？",
-    "Suppose A’s website reposts B’s graphic. What would you check to learn how the site operates? What would you check to verify the graphic?"
+    "水庫裝光電，會有「光電水」外溢嗎？",
+    "Can “Solar-Panel Water” Flow Downstream from a Reservoir?"
   ],
   [
-    "光電板檢修，三種查法",
-    "Solar Panel Maintenance, Three Ways to Investigate"
+    "同一則雨後影片，三種查法。查網站怎麼吸引點擊、水從哪裡來，以及誰要求撤下報導。",
+    "Three ways to investigate one video after a storm. Check who uses headlines to draw clicks, where the water came from, and who asked for a story to be removed."
   ],
   [
-    "內容農場怎麼吸引流量？「全校光電板都壞了」是真的嗎？誰要求地方媒體撤下報導？",
-    "How does a content farm draw clicks? Did all the campus solar panels fail? Who asked the local news outlet to pull its story?"
+    "以下為教學模擬，水庫、貼文和紀錄皆為虛構。青河水庫在部分水面裝設浮動式光電板。一場大雨過後，社群流傳一段褐色水流的影片，有人稱它是「光電水」，聲稱水是從光電板流進水庫，再隨放流流到下游。",
+    "This classroom simulation uses a fictional reservoir, posts, and records. Floating solar panels cover part of Qinghe Reservoir. After heavy rain, a video of brown water circulates online. A caption calls it “solar-panel water” and claims it ran off the panels into the reservoir and then flowed downstream in a release."
   ],
   [
-    "以下為教學模擬，校名、貼文及紀錄皆為虛構。青河市與青河大學合作在校園屋頂裝設光電板。總務處公告，週五下午 2 至 4 點，只有圖書館屋頂的光電板因例行檢修暫停發電。校內其他光電板照常運轉。當天，學生看到三份材料。",
-    "This classroom simulation uses a fictional university, posts, and records. Qinghe City and Qinghe University installed rooftop solar panels on campus. The university’s facilities office announces that only the library’s panels will stop generating power on Friday from 2 to 4 p.m. for routine maintenance. The other campus panels will operate as usual. Students see three items that day."
+    "「水庫裝光電後，雨一來就外溢？下游居民看過來！」網頁有多個廣告，也沒有作者署名。網站另有幾篇幾乎一樣的文章，只換了水庫名稱。內文未附影片原始連結或水質報告。",
+    "“Does rain send water spilling out after solar panels go in? Downstream residents, look here!” The page runs several ads and gives no byline. Other articles on the site use nearly identical text and change only the reservoir’s name. The article links to neither the original video nor a water quality report."
   ],
   [
-    "「校園光電板出狀況！下一間會是你的學校嗎？」頁面有多個廣告，沒有作者署名。同站另外三篇也用近似標題和段落，改的只有校名。正文沒交代哪一棟樓要檢修，也沒有附原始公告。",
-    "“Trouble with campus solar panels! Could your school be next?” The page runs several ads and gives no byline. Three other articles use nearly identical headlines and paragraphs, changing only the university’s name. The article names no building scheduled for maintenance and links to no original notice."
+    "乙　群組轉傳的褐色水流影片",
+    "B. A video of brown water shared in a group chat"
   ],
   [
-    "乙　班群轉傳的故障圖卡",
-    "B. A graphic about a breakdown shared in the class chat"
+    "查核「光電水外溢」的說法",
+    "Verify the claim about runoff from the panels"
   ],
   [
-    "圖卡寫「全校光電板都壞了，三天不能發電」，沒有附原始連結。拿總務處公告來比，只有圖書館屋頂的光電板暫停發電，時間是兩小時，原因是例行檢修。",
-    "The graphic says, “All campus solar panels have failed and will generate no power for three days.” It links to no source. The facilities notice says that only the library’s rooftop panels will stop generating power, for two hours of routine maintenance."
+    "影片字幕寫「光電板流出的水已經流到下游」，但沒有拍攝地點、日期或檢驗結果。畫面只看得到水呈褐色。要確認水是從哪裡來的，先找原始影片，再對照雨量、放流時間和採樣位置。",
+    "The caption claims that runoff from the panels has reached downstream. It gives no filming location, date, or test results. The video only shows brown water. To trace where it came from, first find the original video, then check rainfall, the timing of water releases, and sampling locations."
   ],
   [
-    "地方記者報導「光電板檢修封閉圖書館側門，部分學生到場才知道要改道」。下午 2 點報導可以開啟，3 點原網址失效。編輯出示可核對的市府新聞處來信，信中指名該篇報導並要求撤下。編採紀錄也記下收信後下架的時間。",
-    "A local reporter writes that solar panel maintenance closed a library side entrance and that some students learned about the detour only when they arrived. The story opens at 2 p.m., but the link stops working by 3 p.m. The editor shows a verifiable email from the city press office naming the story and requesting its removal. The newsroom log records when it was removed after the email arrived."
+    "地方記者追問水庫管理單位，能否公開雨後光電區和出水口的水質檢測。報導上線後，原網址一度可以開啟，後來失效。編輯出示可核對的市府來信，信中指名該篇報導並要求撤下。編採紀錄也記下收信後下架的時間。",
+    "A local reporter asks the reservoir operator to release post-storm water quality tests from the solar array area and the reservoir outlet. The story’s link works when it goes live but later stops opening. The editor shows a verifiable message from city officials naming the story and requesting its removal. The newsroom log records when the outlet removed it after receiving the message."
   ],
   [
-    "乙說全校光電板都壞了，真的嗎？",
-    "Did all the campus solar panels fail, as B claims?"
+    "乙的影片能證明「光電水」流到下游嗎？",
+    "Did runoff from the panels reach downstream?"
   ],
   [
-    "模擬情境中，總務處最新公告說圖書館屋頂設備因例行檢修暫停發電兩小時，其餘設備正常。圖卡把例行檢修說成故障，也誇大了範圍和時間。要判斷製作者是否故意誤導，還需要其他證據。",
-    "In the simulation, the latest facilities notice says the library’s rooftop panels will stop generating power for two hours for routine maintenance. The other panels will operate normally. The graphic calls the maintenance a failure and exaggerates its scope and duration. Intent to mislead requires separate evidence."
+    "原始影片、採樣紀錄與水質檢驗",
+    "The original video, sampling records, and water quality tests"
+  ],
+  [
+    "先決定你要查的是網站怎麼生產文章、影片能證明什麼，還是誰要求下架。",
+    "Decide whether you are checking how the site produces its articles, what the video can establish, or who asked for the story to be removed."
+  ],
+  [
+    "乙　水質查核。",
+    "B. Water quality check."
+  ],
+  [
+    "把「光電水」拆成兩個問題：水從哪裡來、水質有什麼變化。先核對影片的地點與日期，再比較雨前、雨後在光電區附近、沒有裝板的對照點，以及水庫出水口的水質。如果有板和無板的地方雨後都變濁，就要一併檢查降雨帶來的泥沙等解釋。若要追問是否影響民生飲水，還要查淨水場處理後的水質。",
+    "Ask where the water came from and how its quality changed. First verify where and when the video was filmed. Then compare water quality before and after rain near the panels, at a comparison site without panels, and at the reservoir outlet. If water gets more turbid at both sites after rain, investigate explanations such as sediment carried in by runoff. To assess drinking water, also check tests on water after treatment."
+  ],
+  [
+    "延伸討論：如果光電區附近和未裝板的地方都變濁，只有前者檢出某種物質，你還想查看哪些時間點或地點的資料？",
+    "Suppose the water gets more turbid both near and away from the panels, but a substance is detected only near them. What other times or locations would you want to sample?"
+  ],
+  [
+    "水利署水庫水質資料",
+    "Water Resources Agency reservoir water quality data"
+  ],
+  [
+    "浮動式光電水質採樣研究",
+    "Field study of water quality at a floating solar installation"
   ]
 ]
 </script>
@@ -1616,10 +1625,10 @@ const caseTasks = {
   claim: {
     answer: 'notice',
     result: [
-      '查哪一棟樓的光電板暫停發電、停多久、原因是什麼。公告說圖書館屋頂設備例行檢修兩小時，圖卡卻說全校故障三天。',
-      'Check which building’s panels stop generating power, for how long, and why. The notice says the library’s rooftop panels will undergo two hours of routine maintenance. The graphic claims a three-day failure across campus.'
+      '先確認影片拍在哪裡、何時拍攝，再對照雨前雨後的採樣和放流紀錄。褐色水流可能與泥沙有關，影片本身無法顯示水是否來自光電板。',
+      'Verify where and when the video was filmed, then compare before-and-after sampling and release records. Sediment could account for the brown water. The video alone cannot trace it back to the panels.'
     ],
-    question: ['這一題要查圖卡所稱故障的範圍、時間和原因。', 'This question asks whether the graphic gets the affected panels, duration, and reason right.']
+    question: ['這一題要查褐色水流從哪裡來，有沒有跟著放流水到下游。', 'This question asks where the brown water came from and whether it reached downstream during a release.']
   },
   control: {
     answer: 'record',
@@ -1632,7 +1641,7 @@ const caseTasks = {
 };
 const caseEvidence = {
   site: ['同站文章能用來比較網站怎麼產製內容。', 'Other articles can tell you how the site produces content.'],
-  notice: ['總務處公告能用來查檢修的範圍、時間及後續更新。', 'The facilities notice can confirm the scope and timing of maintenance and any later updates.'],
+  notice: ['原始影片與水質紀錄能用來查水流來源和變化。', 'The original video and test records can help trace where the water came from and how its quality changed.'],
   record: ['來信與編採紀錄能用來追查撤稿是誰要求的。', 'The email and newsroom log can help identify who asked for the story to be removed.']
 };
 let caseResult = null;
