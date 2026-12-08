@@ -68,7 +68,6 @@ border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:1.6rem}
 .map .f{text-anchor:middle}
 .map .e{fill:none;stroke:var(--blue);stroke-width:1.1}
 .map .e.d{stroke:var(--red);stroke-dasharray:5 4}
-.mapwrap figcaption{margin-top:.8rem;font-size:15px;color:var(--sub);max-width:62ch}
 .map-mobile{display:none}
 .map-mobile>*+*{margin-top:.7rem}
 .map-mobile article{padding:1rem .95rem;background:var(--ice);border-inline-start:3px solid var(--blue)}
@@ -201,9 +200,26 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   .workspace form,.case-feedback{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){summary::before{transition:none}.panel[data-slide]{animation:none}}
+
+.language-control{display:flex;gap:.25rem;margin-inline-start:auto}
+.language-control[hidden]{display:none}
+.language-control button{min-height:44px;padding:.25rem .65rem;border:1px solid var(--rule);background:var(--white);cursor:pointer}
+.language-control button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+:lang(en) .mast .course{letter-spacing:.04em}
+:lang(en) .chapter-tabs{width:min(100%,46rem)}
+:lang(en) .tab{font-size:clamp(10px,2.7vw,16px);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+:lang(en) .map .n{font-size:15px}
+:lang(en) .map .c{font-size:12px}
+:lang(en) .map .b{letter-spacing:.04em}
+:lang(en) .intro a::before,:lang(en) .path p a:first-of-type::before,:lang(en) .map-mobile dd>.fine::before{content:" ";white-space:pre}
+:lang(en) .refs li>a:first-of-type::before{content:" ";white-space:pre}
+:lang(en) .workspace select{min-width:0}
+@media(max-width:580px){
+  .language-control{margin-top:.65rem}
+}
 @media print{
   body{background-image:none;padding-bottom:0}
-  .chapter-nav,.skip,.actions{display:none}
+  .chapter-nav,.skip,.actions,.language-control{display:none}
   .shell{display:block;padding:0}
   main{padding:0}
   .panel[hidden]{display:block}
@@ -223,6 +239,10 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 <header class="mast">
   <p class="course">中國大陸問題研究　第七週</p>
   <h1>媒體控制如何運作</h1>
+  <div class="language-control" role="group" aria-label="講義語言" hidden>
+    <button type="button" data-language="zh-Hant-TW" lang="zh-Hant-TW" aria-pressed="true">中文</button>
+    <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+  </div>
 </header>
 
 <div class="shell">
@@ -251,7 +271,6 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
     </article>
     <p class="map-return">公開討論回頭提供中央關於地方的訊號（Qin 等）。</p>
   </div>
-  <figcaption>箭頭是「可能的作用方向」，不是已證實的因果。要把一次處置歸因到特定機制，需要通知、處置說明或其他可交叉核對的紀錄。</figcaption>
 </figure>
 </section>
 <section id="p-theory" class="panel" role="tabpanel" aria-labelledby="t-theory" tabindex="-1" hidden>
@@ -357,45 +376,50 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </div>
 </section>
 <section id="p-compare" class="panel" role="tabpanel" aria-labelledby="t-compare" tabindex="-1" hidden>
-  <header class="ph"><p class="pn">四</p><div><h2>案例</h2><p class="lede">以下三則為同一地區、同一公共服務爭議的教學模擬。</p></div></header>
-  <div class="table-scroll" role="region" aria-label="三則貼文比較表" tabindex="0">
-  <table class="table">
-    <thead><tr><th scope="col">行為或結果</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">貼文內容</th><td>批評地方處置</td><td>同樣批評，另呼籲共同陳情</td><td>批評地方處置</td></tr>
-      <tr><th scope="row">直接連結</th><td>可讀</td><td>原可讀，稍後失效</td><td>可讀</td></tr>
-      <tr><th scope="row">主題搜尋</th><td>可找到</td><td>找不到</td><td>稍後找不到</td></tr>
-    </tbody>
-  </table>
-  </div>
+  <header class="ph"><p class="pn">四</p><div><h2>同一則停水消息，三種查法</h2><p class="lede">內容農場怎麼吸引流量？「全校停水三天」是真的嗎？誰要求地方新聞撤下報導？</p></div></header>
+  <p>以下為教學模擬，校名、貼文及紀錄皆為虛構。青河大學總務處上午 8 點公告，週五下午 2 至 4 點只有圖書館暫停供水，宿舍照常。當天，學生先後看到三份材料。</p>
+
+  <article class="reading">
+    <div><h3>甲　廣告網站的聳動標題</h3><small>查內容農場的線索</small></div>
+    <div><p>「大學突發停水！你的宿舍也會中招？」頁面有多個廣告，沒有作者署名。同站另外三篇也用近似標題和段落，改的只有校名。點進正文，卻看不到停水時間或原始公告。</p></div>
+  </article>
+  <article class="reading">
+    <div><h3>乙　班群轉傳的停水圖卡</h3><small>查核疑似偽訊息</small></div>
+    <div><p>圖卡寫「全校停水三天，宿舍也停水」，沒有附原始連結。把圖卡的說法與總務處公告逐項對照，會發現停水範圍和時間都對不上。</p></div>
+  </article>
+  <article class="reading">
+    <div><h3>丙　從地方新聞網站消失的報導</h3><small>查誰要求下架</small></div>
+    <div><p>地方記者報導「圖書館停水公告太晚，讀者到場才知道」。上午 10 點報導可以開啟，下午 3 點原網址失效。編輯提供一封可核對的市府新聞處來信，信中指名該篇報導並要求下架。編採紀錄也記下收信後下架的時間。</p></div>
+  </article>
 
   <div class="workspace">
     <form id="compare-form">
-      <h3>選擇能回答問題的配對</h3>
-      <label for="target">要比較什麼？</label>
+      <h3>哪一項證據能回答你的問題？</h3>
+      <label for="target">想查哪一件事？</label>
       <select id="target" name="target">
-        <option value="coordination">集體行動訊息會不會更容易受限？</option>
-        <option value="visibility">同樣可以直連，為何可見性不同？</option>
+        <option value="farm">甲的網站是否靠大量改寫吸引流量？</option>
+        <option value="claim">乙說全校停水三天，真的嗎？</option>
+        <option value="control">丙是否因市府要求而下架？</option>
       </select>
-      <label for="pair">比較對象</label>
-      <select id="pair" name="pair" required>
-        <option value="">選擇一組</option>
-        <option value="AB">甲與乙</option>
-        <option value="BC">乙與丙</option>
-        <option value="AC">甲與丙</option>
+      <label for="evidence">你會先查哪份資料？</label>
+      <select id="evidence" name="evidence" required>
+        <option value="">選擇一項</option>
+        <option value="site">同站多篇文章與它們引用的來源</option>
+        <option value="notice">總務處原始公告與後續更新</option>
+        <option value="record">市府來信與編採下架紀錄</option>
       </select>
-      <button type="submit">檢查配對</button>
+      <button type="submit">檢查證據</button>
     </form>
     <div class="case-feedback" aria-live="polite" aria-atomic="true">
-      <h3 id="case-status">比較提示</h3>
-      <p id="case-answer">先確認比較的是貼文內容、直接連結是否有效，還是搜尋結果。</p>
+      <h3 id="case-status">查證提示</h3>
+      <p id="case-answer">先決定你要查的是網站怎麼生產文章、消息是真是假，還是誰要求下架。</p>
     </div>
   </div>
-  <noscript><p>可展開以下解析核對比較結果。</p></noscript>
-  <details><summary>查看配對解析與替代解釋</summary>
-    <p><strong>甲與乙。</strong> 核心批評相同，但乙有共同陳情訊息，且直接連結失效。這和選擇性審查的預期相符。仍須檢查發文者是否自行刪除、帳號規則與平台通知。</p>
-    <p><strong>甲與丙。</strong> 兩則內容都可直連，但丙較難搜尋。可追查搜尋索引、帳號差異或搜尋規則變動。這組適合判斷可見性，還需要資料才能指認原因。</p>
-    <p><strong>乙與丙。</strong> 兩則都搜尋不到，但只有乙的直接連結失效，貼文內容也不同。這組適合描述不同結果，較難隔離單一機制。</p>
+  <details><summary>三種查法的解析</summary>
+    <p><strong>甲　內容農場。</strong> 比較同站多篇文章的段落、署名與來源，比只看標題或廣告更能判斷有沒有大量套版、靠點擊賺流量的做法。個別文章是否正確，仍要逐篇查證。</p>
+    <p><strong>乙　偽訊息查核。</strong> 模擬情境中，總務處最新公告只通知圖書館停水兩小時，宿舍照常。圖卡把時間延長、範圍擴大。公告能核對說法的真假，製作者是否故意誤導還需要其他證據。</p>
+    <p><strong>丙　新聞控制。</strong> 原網址失效只顯示報導不再能從該網址開啟。把市府來信指名的報導與編採紀錄對上，才能判斷這次下架與外部要求有關。</p>
+    <p>延伸討論：如果甲的網站也轉貼乙的圖卡，要各查哪份資料，才能判斷網站如何運作、圖卡內容是否屬實？</p>
   </details>
 
   <article class="research" aria-labelledby="research-title">
@@ -477,7 +501,7 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
 
   <section class="refs" aria-label="課綱與來源索引"><div>
   <h3>課綱與來源索引</h3>
-  <p>本講義以《國防大學「中國大陸問題研究」課程規劃綱要（初稿）》第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。</p>
+  <p>本講義以「中國大陸問題研究」綱要（初稿）第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。</p>
   <details><summary>開啟完整學術文獻與制度文件</summary>
     <h4>學術文獻</h4>
     <ol>
@@ -504,6 +528,962 @@ textarea{inline-size:100%;min-height:108px;resize:vertical;padding:.7rem;backgro
   </div></section>
 </div>
 
+<script type="application/json" id="english-copy">
+[
+  [
+    "第七週｜媒體控制的動機、機制與組織",
+    "Week 7 · Media Control: Motives, Mechanisms, and Institutions"
+  ],
+  [
+    "跳至講義正文",
+    "Skip to the handout"
+  ],
+  [
+    "中國大陸問題研究　第七週",
+    "Mainland China Studies · Week 7"
+  ],
+  [
+    "媒體控制如何運作",
+    "How Media Control Works"
+  ],
+  [
+    "全圖",
+    "Overview"
+  ],
+  [
+    "三個動機、四個機制、三種可觀察結果，以及一條回頭的訊號。",
+    "Three regime motives, four mechanisms, three observable outcomes, and a feedback loop."
+  ],
+  [
+    "媒體控制的理論架構圖",
+    "A framework for media control"
+  ],
+  [
+    "三個政權動機連到四個運作機制，四個機制連到三種可觀察結果；一條虛線表示公開討論回頭提供中央關於地方的訊號。",
+    "Three regime motives lead to four mechanisms and three observable outcomes. The dashed line shows how public discussion can signal local problems to central authorities."
+  ],
+  [
+    "動機",
+    "Motives"
+  ],
+  [
+    "機制",
+    "Mechanisms"
+  ],
+  [
+    "可觀察的結果",
+    "Observable outcomes"
+  ],
+  [
+    "維持統治正當性",
+    "Maintain regime legitimacy"
+  ],
+  [
+    "Guriev 與 Treisman 2019",
+    "Guriev and Treisman 2019"
+  ],
+  [
+    "提高集體行動門檻",
+    "Raise the cost of organizing"
+  ],
+  [
+    "King、Pan 與 Roberts 2013・2014",
+    "King, Pan, and Roberts 2013, 2014"
+  ],
+  [
+    "掌握地方問題",
+    "Learn about local problems"
+  ],
+  [
+    "Lorentzen 2014・Qin 等 2017",
+    "Lorentzen 2014 · Qin et al. 2017"
+  ],
+  [
+    "新聞准入與發布",
+    "News licensing & publishing"
+  ],
+  [
+    "互聯網新聞信息服務管理規定",
+    "Online news regulations"
+  ],
+  [
+    "議題轉移",
+    "Divert attention"
+  ],
+  [
+    "King 等 2017",
+    "King et al. 2017"
+  ],
+  [
+    "內容處置與摩擦",
+    "Moderation and friction"
+  ],
+  [
+    "監控與預期後果",
+    "Surveillance & deterrence"
+  ],
+  [
+    "裴敏欣",
+    "Minxin Pei"
+  ],
+  [
+    "能不能發布",
+    "Can it be published?"
+  ],
+  [
+    "找不找得到",
+    "Can people find it?"
+  ],
+  [
+    "敢不敢發言",
+    "Will people speak up?"
+  ],
+  [
+    "公開討論回頭提供中央關於地方的訊號（Qin 等）",
+    "Public discussion signals local problems to the center (Qin et al.)"
+  ],
+  [
+    "能不能發布。",
+    "Can it be published?"
+  ],
+  [
+    "《互聯網新聞信息服務管理規定》",
+    "Regulations on Internet News Information Services"
+  ],
+  [
+    "找不找得到。",
+    "Can people find it?"
+  ],
+  [
+    "敢不敢發言。",
+    "Will people speak up?"
+  ],
+  [
+    "公開討論回頭提供中央關於地方的訊號（Qin 等）。",
+    "Public discussion signals local problems to central authorities (Qin et al.)."
+  ],
+  [
+    "一",
+    "1"
+  ],
+  [
+    "政權為什麼要控制媒體。",
+    "Why do regimes control the media?"
+  ],
+  [
+    "課綱以「數位極權主義」為題。Linz 的比較政體框架提醒我們，極權涉及意識形態、權力中心與政治動員等特徵。媒體管制是其中一項觀察線索，政體分類還須檢查其他制度特徵。",
+    "The syllabus frames this topic as “digital totalitarianism.” Linz’s comparative framework treats ideology, the concentration of power, and political mobilization as features of totalitarianism. Media controls offer one clue. Classifying a regime also requires examining its other institutions."
+  ],
+  [
+    "Linz，《極權與威權政體》",
+    "Linz, Totalitarian and Authoritarian Regimes"
+  ],
+  [
+    "Guriev 與 Treisman（2019）",
+    "Guriev and Treisman (2019)"
+  ],
+  [
+    "如果民眾難以獨立查核施政表現，政權便更有空間透過新聞與宣傳塑造領導者有能力、政策有效的印象。這套「資訊型威權」理論解釋部分當代威權政權為何重視施政敘事與資訊管理。",
+    "When citizens struggle to verify government performance independently, regimes have more room to use news and propaganda to portray their leaders as competent and their policies as effective. The theory of informational autocracy explains why some contemporary authoritarian regimes prioritize narratives about their performance and the management of information."
+  ],
+  [
+    "可觀察的線索。",
+    "What to look for."
+  ],
+  [
+    "對照官方報導與獨立紀錄，檢查哪些成果反覆被凸顯、哪些失誤長期缺席。",
+    "Compare official coverage with independent records. Which achievements receive repeated coverage, and which failures rarely appear?"
+  ],
+  [
+    "King、Pan 與 Roberts（2013、2014）",
+    "King, Pan, and Roberts (2013, 2014)"
+  ],
+  [
+    "公開訊息讓人知道有多少人遭遇相同問題，也讓人更容易預期別人會採取行動。研究團隊先比較中國社群貼文的刪除情形，再以隨機化發文實驗檢驗。研究中的審查較集中在具有集體行動潛力的內容，批評政府的強度本身較不足以解釋差異。",
+    "Public messages tell people how many others face the same problem and help them anticipate whether others will act. The researchers compared social media deletions in China and then tested the pattern in a randomized posting experiment. In their studies, censorship focused more heavily on posts with the potential to spur collective action. The intensity of criticism by itself explained less of the variation."
+  ],
+  [
+    "比較主題、時間與語氣相近的貼文，檢查集體行動訊號是否與較高的刪除機率並存。結論適用於研究涵蓋的時期與平台。",
+    "Compare posts with similar topics, timing, and tone. Check whether signs of collective action are associated with a greater likelihood of deletion. The finding applies to the periods and platforms studied."
+  ],
+  [
+    "2013 年觀察研究",
+    "2013 observational study"
+  ],
+  [
+    "2014 年隨機化研究",
+    "2014 randomized study"
+  ],
+  [
+    "Qin、Strömberg 與 Wu（2017）",
+    "Qin, Strömberg, and Wu (2017)"
+  ],
+  [
+    "中央若只依靠地方官員呈報，可能很晚才知道弊案。Lorentzen 的策略性審查模型指出，政權可容許一部分揭弊以監督地方，同時控制可能形成全國性動員的資訊。Qin 等人分析中國社群資料，展示公開討論也能提供關於抗爭與腐敗的訊號。",
+    "Central authorities that rely on reports from local officials may learn about misconduct only after a delay. In Lorentzen’s strategic censorship model, a regime may tolerate some reporting on local misconduct to monitor officials while restricting information that could spur nationwide mobilization. Qin and colleagues show that public discussion on Chinese social media can also signal protests and corruption."
+  ],
+  [
+    "追蹤特定地方問題是否先曝光、後進入督查或政策回應。若連一般陳情也遭壓縮，中央可能更難獲得真實的基層資訊。",
+    "Trace whether a specific local issue receives public attention before prompting an inspection or policy response. Suppressing routine grievances can make it harder for central authorities to learn what is happening locally."
+  ],
+  [
+    "延伸證據｜有審查，抗爭消息還會擴散嗎？",
+    "Further evidence: Does news of protests spread under censorship?"
+  ],
+  [
+    "Qin、Strömberg 與 Wu（2024）用 2006–2017 年中國城市追蹤資料分析社群連結和抗爭、罷工的擴散。研究發現，即使存在審查，社群連結仍能促進跨城市擴散。這讓我們看見「貼文遭處置」和「資訊能否傳到其他地方」是兩個需要分別測量的結果。",
+    "Qin, Strömberg, and Wu (2024) use panel data on Chinese cities from 2006 to 2017 to study social media ties and the spread of protests and strikes. They find that these ties can help collective action spread across cities even under censorship. Post removal and the geographic spread of information therefore call for separate measures."
+  ],
+  [
+    "證",
+    "E"
+  ],
+  [
+    "先討論。",
+    "Discuss."
+  ],
+  [
+    "若中央同時想掌握民怨、避免抗爭擴散，哪種消息有機會留下，哪種較可能被限制？先提出一項可由貼文或報導資料檢查的預測。",
+    "If central authorities want to learn about grievances while containing the spread of protests, which messages would they be more likely to leave up or restrict? Make a prediction you could test using posts or news reports."
+  ],
+  [
+    "二",
+    "2"
+  ],
+  [
+    "從新聞能否生產、是否能被找到，到讀者願不願意發言。相同的「看不到」可能由不同環節造成。",
+    "Can news be produced and found? Are readers willing to speak? Several mechanisms can explain why information seems to disappear."
+  ],
+  [
+    "新聞准入路徑",
+    "News licensing pathway"
+  ],
+  [
+    "採編、轉載和平台服務有許可規範",
+    "News gathering, republication, and platform services are subject to licensing rules."
+  ],
+  [
+    "原創、轉載受不同資格與來源規則約束",
+    "Original reporting and republication face different eligibility and sourcing requirements."
+  ],
+  [
+    "影響可發布的新聞與來源多樣性",
+    "The rules affect which stories can be published and how diverse their sources are."
+  ],
+  [
+    "查〈互聯網新聞信息服務管理規定〉第 5、15 條。分清「能開平台」與「能原創採編」各需要的資格。",
+    "Read Articles 5 and 15 of the Regulations on Internet News Information Services. What qualifications does each activity require: running a platform and producing original news?"
+  ],
+  [
+    "國家網信辦規定",
+    "Cyberspace Administration regulations"
+  ],
+  [
+    "內容處置與取得資訊的成本",
+    "Content moderation and the cost of finding information"
+  ],
+  [
+    "可見性路徑",
+    "Visibility pathway"
+  ],
+  [
+    "網路接取受限，或平台執行內容審核",
+    "Internet access is restricted or a platform moderates content."
+  ],
+  [
+    "資訊可能無法發布、被移除，或更難找到",
+    "Content may be blocked from publication, removed, or made harder to find."
+  ],
+  [
+    "讀者接觸替代資訊的機會可能下降",
+    "Readers may encounter fewer alternative sources of information."
+  ],
+  [
+    "Roberts 稱取得資訊的額外時間或困難為「摩擦」。觀察時核對多個入口、時間點與帳號。直接連結仍可讀、搜尋卻找不到，和內容下架需要不同證據。",
+    "Roberts calls the extra time or effort needed to obtain information “friction.” Compare access routes, time points, and accounts. A post that still opens from a direct link but does not appear in search calls for different evidence than a takedown."
+  ],
+  [
+    "議題轉移與注意力競爭",
+    "Distraction and competition for attention"
+  ],
+  [
+    "注意力路徑",
+    "Attention pathway"
+  ],
+  [
+    "官方敘事或其他議題增加",
+    "Official narratives or posts on other issues become more common."
+  ],
+  [
+    "批評仍可存在，但曝光可能被擠掉",
+    "Criticism may remain online while receiving less exposure."
+  ],
+  [
+    "共同知道某議題的人可能變少",
+    "Fewer people may become aware of the issue."
+  ],
+  [
+    "King 等人分析政府背景的社群發文，將不少內容解釋為注意力轉移。若要檢查效果，應比較發文時點、來源、議題占比與實際觸及。僅憑正面貼文增加，仍難判斷形成原因。",
+    "King and colleagues analyze government-linked social media posts and interpret many as attempts to divert attention. To assess their effects, compare when and by whom posts appeared, the relative prevalence of each topic, and the reach of the posts. A rise in favorable posts alone cannot establish what produced it."
+  ],
+  [
+    "King、Pan 與 Roberts（2017）",
+    "King, Pan, and Roberts (2017)"
+  ],
+  [
+    "自我審查路徑",
+    "Self-censorship pathway"
+  ],
+  [
+    "發言者認為資料可以連回個人",
+    "People believe that their posts or data can be traced back to them."
+  ],
+  [
+    "預期受到行政、職場或其他不利處置",
+    "They anticipate penalties from authorities or adverse consequences at work or elsewhere."
+  ],
+  [
+    "可能改用私下表達或停止發言",
+    "They may speak privately or stop speaking out."
+  ],
+  [
+    "裴敏欣的「預防性壓制」有助於理解掌握資訊與介入時機的關係。課綱中的天網、雪亮工程適合用來問誰握有資料、能用於何種目的。監視設備、網路內容審查、社會信用紀錄各有制度來源，查證時應先分辨資料與權限。",
+    "Minxin Pei’s account of preventive repression helps explain how access to information shapes when authorities intervene. For the Skynet and Sharp Eyes projects in the syllabus, ask who holds the data and what they may use it for. Surveillance equipment, online content censorship, and social credit records have different institutional bases. Identify the data and the authority to use them before drawing conclusions."
+  ],
+  [
+    "裴敏欣研究講座",
+    "Lecture by Minxin Pei"
+  ],
+  [
+    "社會信用體系研究",
+    "Research on the social credit system"
+  ],
+  [
+    "判讀原則。",
+    "How to weigh the evidence."
+  ],
+  [
+    "公開規範能回答誰有權限。貼文、介面與時間紀錄能回答發生了什麼。要把一次刪文歸因給特定部門或指令，還需要通知、處置說明或其他可交叉核對的紀錄。",
+    "Public regulations can identify who has authority. Posts, interfaces, and timestamps can show what happened. Linking a takedown to a particular agency or order requires a notice, a stated reason, or another record you can corroborate."
+  ],
+  [
+    "三",
+    "3"
+  ],
+  [
+    "組織",
+    "Institutions"
+  ],
+  [
+    "依 2018 年改革方案、2023 年國務院機構通知與相關規範畫出主要關係。",
+    "The diagram draws on the 2018 reform plan, the State Council’s 2023 notice on institutional arrangements, and related regulations."
+  ],
+  [
+    "中國媒體治理的三條組織路徑",
+    "Three institutional routes in China’s media governance"
+  ],
+  [
+    "選擇組織路徑",
+    "Choose an institutional route"
+  ],
+  [
+    "全部",
+    "All"
+  ],
+  [
+    "宣傳與出版",
+    "Publicity and publishing"
+  ],
+  [
+    "網路新聞",
+    "Online news"
+  ],
+  [
+    "廣電與視聽",
+    "Broadcasting and audiovisual services"
+  ],
+  [
+    "宣傳與新聞出版",
+    "Publicity, press, and publishing"
+  ],
+  [
+    "中共中央宣傳部",
+    "CPC Central Committee Publicity Department"
+  ],
+  [
+    "承擔宣傳工作與統一管理新聞出版",
+    "Oversees publicity and administers press and publishing."
+  ],
+  [
+    "對外掛牌",
+    "Operates publicly under this name"
+  ],
+  [
+    "國家新聞出版署",
+    "National Press and Publication Administration"
+  ],
+  [
+    "新聞出版管理的對外名稱",
+    "Public-facing name for its press and publishing functions."
+  ],
+  [
+    "依主管權責管理",
+    "Regulates within its remit"
+  ],
+  [
+    "新聞出版單位",
+    "Press and publishing organizations"
+  ],
+  [
+    "依機構分工進行編採與出版",
+    "Gather and edit news and publish content according to their institutional roles."
+  ],
+  [
+    "2018 年改革方案第 11 項",
+    "2018 reform plan, item 11"
+  ],
+  [
+    "網路新聞與平台",
+    "Online news and platforms"
+  ],
+  [
+    "中央網絡安全和信息化委員會",
+    "Central Cyberspace Affairs Commission"
+  ],
+  [
+    "黨中央的議事協調機構",
+    "A coordinating body of the CPC Central Committee."
+  ],
+  [
+    "辦事機構",
+    "Administrative office"
+  ],
+  [
+    "中央網信辦／國家網信辦",
+    "Office of the Central Cyberspace Affairs Commission / Cyberspace Administration of China"
+  ],
+  [
+    "一個機構、兩塊牌子",
+    "One institution operating under two names."
+  ],
+  [
+    "依規監管",
+    "Regulates under applicable rules"
+  ],
+  [
+    "網路新聞服務與平台",
+    "Online news services and platforms"
+  ],
+  [
+    "地方網信辦按職責負責屬地監管，平台履行內容管理義務",
+    "Local cyberspace offices oversee services within their jurisdictions. Platforms carry out their content management obligations."
+  ],
+  [
+    "2023 年機構設置通知",
+    "2023 notice on institutional arrangements"
+  ],
+  [
+    "網路新聞規定",
+    "Online news regulations"
+  ],
+  [
+    "廣電與網路視聽",
+    "Broadcasting and online audiovisual services"
+  ],
+  [
+    "國務院",
+    "State Council"
+  ],
+  [
+    "國家行政系統",
+    "China’s state administrative system."
+  ],
+  [
+    "直屬機構",
+    "Agency directly under the State Council"
+  ],
+  [
+    "國家廣播電視總局",
+    "National Radio and Television Administration"
+  ],
+  [
+    "廣電行業管理與業務指導",
+    "Regulates and guides the radio and television sector."
+  ],
+  [
+    "行業監管",
+    "Sector regulation"
+  ],
+  [
+    "廣播電視與網路視聽機構",
+    "Radio, television, and online audiovisual organizations"
+  ],
+  [
+    "涉及網路視聽時，廣電總局會同有關部門管理",
+    "The National Radio and Television Administration works with other relevant agencies to regulate online audiovisual services."
+  ],
+  [
+    "廣電總局職責",
+    "National Radio and Television Administration responsibilities"
+  ],
+  [
+    "總台同時涉及黨的領導與行政隸屬",
+    "China Media Group’s Party oversight and administrative affiliation"
+  ],
+  [
+    "歸口領導",
+    "Party oversight"
+  ],
+  [
+    "直屬事業單位",
+    "Public institution directly under the State Council"
+  ],
+  [
+    "中央廣播電視總台",
+    "China Media Group"
+  ],
+  [
+    "讀圖方式",
+    "Reading the diagram"
+  ],
+  [
+    "箭頭標示掛牌、辦事、隸屬或監管關係。網路新聞與網路視聽在同一服務上可能交會，要按內容與業務種類分辨主管權責。",
+    "The arrows show naming, administrative, reporting, or regulatory relationships. A single service may offer both online news and audiovisual content. Identify the responsible authority by content and service type."
+  ],
+  [
+    "官媒是內容生產者",
+    "State media produce content"
+  ],
+  [
+    "《人民日報》是中共中央機關報。新華社是國務院直屬事業單位。中央廣播電視總台同為國務院直屬事業單位，2018 年方案明列歸口中央宣傳部領導。讀圖時區分總局管行業與總台製作、播出內容。",
+    "People’s Daily is the official newspaper of the CPC Central Committee. Xinhua News Agency and China Media Group are public institutions directly under the State Council. The 2018 plan explicitly places China Media Group under the oversight of the CPC Central Committee Publicity Department. The National Radio and Television Administration regulates the sector. China Media Group produces and broadcasts content."
+  ],
+  [
+    "人民日報社簡介",
+    "About People’s Daily"
+  ],
+  [
+    "國務院通知",
+    "State Council notice"
+  ],
+  [
+    "2018 年改革方案第 36 項",
+    "2018 reform plan, item 36"
+  ],
+  [
+    "平台負責日常內容處置",
+    "Platforms handle day-to-day moderation"
+  ],
+  [
+    "網信部門對平台內容管理責任進行監督檢查。平台本身也有審核制度與使用者規則。看到一則貼文被移除，可先查發文帳號通知、平台規則和處置時間，再找主管部門是否有相應的公開措施。",
+    "Cyberspace authorities oversee and inspect how platforms meet their content management obligations. Platforms also have their own moderation systems and user rules. When a post disappears, check the notice sent to the account, the platform rules, and the timing. Then look for any corresponding public action by the regulator."
+  ],
+  [
+    "《網路資訊內容生態治理規定》第 8、31、37 條",
+    "Regulations on the Governance of the Online Information Content Ecosystem, Arts. 8, 31, and 37"
+  ],
+  [
+    "四",
+    "4"
+  ],
+  [
+    "案例",
+    "Cases"
+  ],
+  [
+    "貼文內容",
+    "Post content"
+  ],
+  [
+    "直接連結",
+    "Direct link"
+  ],
+  [
+    "跨境路徑｜援助、通訊基礎設施與媒體自由",
+    "A cross-border pathway: aid, telecommunications, and media freedom"
+  ],
+  [
+    "Lin、Lai 與 Wu（2025）將「援助換政策」模型用於媒體控制。論文提出兩條路徑。一是援助方可能對受援政府施壓、要求限制不利報導。二是通訊技術與基礎設施可能擴大受援政府掌握資訊的能力。",
+    "Lin, Lai, and Wu (2025) apply an aid-for-policy model to media control. They propose two pathways. Donors may pressure recipients to restrict unfavorable coverage. Telecommunications technology and infrastructure may expand recipient governments’ capacity to monitor and manage information."
+  ],
+  [
+    "發現。",
+    "Findings."
+  ],
+  [
+    "在 2000–2020 年、108 國的追蹤資料中，中國援助與較低的受援國媒體自由顯著相關，通訊類援助的負向估計較大。",
+    "In panel data covering 108 countries from 2000 to 2020, Chinese aid was significantly associated with lower media freedom in recipient countries. The estimated association was more negative for telecommunications aid."
+  ],
+  [
+    "查看模型、估計值與解讀限制",
+    "Model, estimates, and limits of interpretation"
+  ],
+  [
+    "表 1 模型 2 使用 OLS、國家及年份雙向固定效果、落後一年解釋變項與 HAC 標準誤，共 2,035 筆國家–年觀察。結果變項為 V-Dem 表達自由與替代資訊來源指標。援助額以三年移動平均按人口標準化並作對數轉換。",
+    "Model 2 in Table 1 uses OLS, country and year fixed effects, one-year-lagged explanatory variables, and HAC standard errors, with 2,035 country-year observations. The outcome is V-Dem’s freedom of expression and alternative sources of information index. Aid amounts are measured as a three-year moving average, scaled per capita and log-transformed."
+  ],
+  [
+    "通訊類係數 −0.016，非通訊類係數 −0.005。論文報告兩者皆達統計顯著。模型估的是國家–年層次的關聯。要辨明個案是援助條件、設備用途，還是受援政府原有的政策所致，應另外核對協議、採購、政府指令與報導時間。",
+    "The coefficient is −0.016 for telecommunications aid and −0.005 for other aid. The authors report both as statistically significant. The model estimates associations at the country-year level. To distinguish aid conditions, equipment use, and recipient governments’ existing policies in a specific case, check agreements, procurement records, government orders, and the timing of coverage."
+  ],
+  [
+    "Lin、Lai 與 Wu（2025），《International Relations of the Asia-Pacific》",
+    "Lin, Lai, and Wu (2025), International Relations of the Asia-Pacific"
+  ],
+  [
+    "五",
+    "5"
+  ],
+  [
+    "測驗",
+    "Quiz"
+  ],
+  [
+    "五題單選，每題 1 分。最後一題短答供自評。",
+    "Five multiple-choice questions, one point each. Use the final short-answer question for self-assessment."
+  ],
+  [
+    "策略性審查模型的重點是資訊取捨。揭露地方弊案有助中央監督，具動員潛力的訊息則可能增加統治者面對的政治風險。",
+    "The strategic censorship model emphasizes a trade-off. Reports of local misconduct can help central authorities oversee local officials. Messages that could mobilize people may increase the political risks faced by the regime."
+  ],
+  [
+    "1. 為什麼政權可能容許部分地方揭弊，同時限制某些貼文？",
+    "1. Why might a regime allow some reporting on local misconduct while restricting certain posts?"
+  ],
+  [
+    "因為揭弊訊息一定沒有政治影響",
+    "Reports of misconduct never have political effects."
+  ],
+  [
+    "因為中央需要地方資訊，也想控制集體行動風險",
+    "Central authorities need local information and want to manage the risk of collective action."
+  ],
+  [
+    "因為媒體控制只涉及廣告收入",
+    "Media control concerns only advertising revenue."
+  ],
+  [
+    "總局承擔行業管理與業務監管。總台則是內容生產與傳播機構。判斷事件時須確認是在談行業規則，還是在談節目的製作與播送。",
+    "The National Radio and Television Administration regulates the sector. China Media Group produces and distributes content. First determine whether the case concerns industry rules or the production and distribution of a program."
+  ],
+  [
+    "2. 想查廣播電視的行業監管職責，先看哪個機構？",
+    "2. Which agency should you consult first about who regulates the radio and television sector?"
+  ],
+  [
+    "新華社",
+    "Xinhua News Agency"
+  ],
+  [
+    "直接連結仍可讀，先查搜尋與曝光機制。可比較其他帳號、時間點和搜尋條件，再尋找實際處置紀錄。",
+    "The post remains accessible by direct link, so first examine how search and exposure work. Compare accounts, times, and search conditions. Then look for records of any moderation action."
+  ],
+  [
+    "3. 貼文網址還能開啟，但搜尋不到。最直接要先查什麼？",
+    "3. A post still opens by direct link, but you cannot find it in search. What should you check first?"
+  ],
+  [
+    "搜尋入口、索引與曝光條件",
+    "Search entry points, indexing, and the conditions that determine visibility."
+  ],
+  [
+    "先假定內容已全面下架",
+    "Assume the content has been completely removed."
+  ],
+  [
+    "只查作者戶籍",
+    "Check only the author’s household registration."
+  ],
+  [
+    "研究的觀察層次是國家與年份。結果顯示估計關聯的方向。設備用途、外部政策壓力或單篇新聞被限制的原因，需要另外查證。",
+    "The study observes countries over time and estimates the direction of an association. Determining how equipment was used, whether a donor applied pressure, or why a particular story was restricted requires separate evidence."
+  ],
+  [
+    "4. 哪一句最接近 Lin 等人（2025）的研究發現？",
+    "4. Which statement best reflects the findings of Lin and colleagues (2025)?"
+  ],
+  [
+    "每項通訊設備都已被證實用於審查",
+    "The study proves that every piece of telecommunications equipment was used for censorship."
+  ],
+  [
+    "跨國資料中，通訊類中國援助與較低的受援國媒體自由相關",
+    "In the cross-national data, Chinese telecommunications aid is associated with lower media freedom in recipient countries."
+  ],
+  [
+    "只要接受援助，每一個國家的媒體自由必然下降",
+    "Media freedom necessarily declines in every country that receives aid."
+  ],
+  [
+    "機構文件能說明一般權責。要判斷某一次處置出於何方，仍應取得能連結指令到該則貼文的證據。",
+    "Institutional documents describe general responsibilities. To determine who ordered a particular action, look for evidence that links an order to the specific post."
+  ],
+  [
+    "5. 要證明某次刪文是由監管機關要求，哪項資料最有辨識力？",
+    "5. What evidence would best establish that a regulator ordered a particular post removed?"
+  ],
+  [
+    "一張只有貼文空白頁的截圖",
+    "A screenshot showing only a blank page where the post used to be."
+  ],
+  [
+    "該平台的整體廣告收入",
+    "The platform’s total advertising revenue."
+  ],
+  [
+    "可驗證、能對到該貼文與時間的處置通知",
+    "A verifiable moderation notice that matches the post and the timing."
+  ],
+  [
+    "交卷看解析",
+    "Submit and view explanations"
+  ],
+  [
+    "重新作答",
+    "Reset answers"
+  ],
+  [
+    "即時計分需要 JavaScript。單選答案依序為 B、C、A、B、C。",
+    "Instant scoring requires JavaScript. The answers are B, C, A, B, C."
+  ],
+  [
+    "短答遷移題",
+    "Short-answer application"
+  ],
+  [
+    "地方記者的揭弊報導仍可閱讀，但某些邀人共同陳情的貼文連結失效。請提出一個政權動機、一個可能介入環節，以及一項足以區分「平台依自己的規則處置」與「監管機關發出要求」的證據。",
+    "A local reporter’s coverage of misconduct remains available, but links to some posts calling for a joint petition stop working. Identify one regime motive and one point where someone might have intervened. What evidence would distinguish a platform enforcing its own rules from a regulator ordering the action?"
+  ],
+  [
+    "先寫一個推論，再寫要查的紀錄",
+    "Write an inference and identify the record you would check."
+  ],
+  [
+    "展開短答自評",
+    "Short-answer self-assessment"
+  ],
+  [
+    "例如，公開揭弊可提供地方治理資訊，共同陳情訊息則可能降低動員成本。平台審核是可檢查的一環。比對可驗證的主管機關通知、平台回覆與貼文時間，才能追查這次處置是否與外部要求相連。若只有連結失效紀錄，答案仍有機制上的不確定性。",
+    "Public reports of misconduct can inform central authorities about local governance. Calls for joint petitions can lower the costs of mobilizing. Platform moderation is one possible point of intervention. Compare a verifiable regulator’s notice with the platform’s response and the post’s timestamp to see whether the action followed an external request. A broken link alone leaves the mechanism uncertain."
+  ],
+  [
+    "講義章節",
+    "Handout chapters"
+  ],
+  [
+    "課綱與來源索引",
+    "Syllabus and sources"
+  ],
+  [
+    "本講義以「中國大陸問題研究」綱要（初稿）第七週為基礎。課綱指定讀本為李肇華與林和《監控國家》第 10 章、詹姆斯・格里菲斯《牆國誌》第 11–13、20–21 章。案例配對及短答為教學模擬。",
+    "This handout draws on Week 7 of the “Mainland China Studies” syllabus (draft). Assigned readings are chapter 10 of Surveillance State by Li Zhaohua and Lin He, and chapters 11–13 and 20–21 of James Griffiths’s The Great Firewall of China. The case comparison and short-answer exercise are teaching simulations."
+  ],
+  [
+    "開啟完整學術文獻與制度文件",
+    "Full bibliography and institutional documents"
+  ],
+  [
+    "學術文獻",
+    "Academic literature"
+  ],
+  [
+    "Totalitarian and Authoritarian Regimes，第二章",
+    "Totalitarian and Authoritarian Regimes, chapter 2"
+  ],
+  [
+    "制度文件",
+    "Institutional documents"
+  ],
+  [
+    "中共中央（2018）。",
+    "CPC Central Committee (2018)."
+  ],
+  [
+    "《深化黨和國家機構改革方案》",
+    "Plan for Deepening Reform of Party and State Institutions"
+  ],
+  [
+    "。中央網信委、新聞出版、廣電總局與總台相關條文。",
+    ". Provisions on the Central Cyberspace Affairs Commission, press and publishing, the National Radio and Television Administration, and China Media Group."
+  ],
+  [
+    "國務院（2023）。",
+    "State Council (2023)."
+  ],
+  [
+    "《國務院關於機構設置的通知》",
+    "State Council Notice on Institutional Arrangements"
+  ],
+  [
+    "。國發〔2023〕5 號。",
+    ". State Council document No. 5 of 2023."
+  ],
+  [
+    "國家互聯網信息辦公室（2017）。",
+    "Cyberspace Administration of China (2017)."
+  ],
+  [
+    "。第 4、5、15 條。",
+    ". Articles 4, 5, and 15."
+  ],
+  [
+    "國家互聯網信息辦公室（2019 公布，2020 施行）。",
+    "Cyberspace Administration of China (issued 2019, effective 2020)."
+  ],
+  [
+    "《網絡信息內容生態治理規定》",
+    "Regulations on the Governance of the Online Information Content Ecosystem"
+  ],
+  [
+    "。第 8、31、37 條。",
+    ". Articles 8, 31, and 37."
+  ],
+  [
+    "國家廣播電視總局。",
+    "National Radio and Television Administration."
+  ],
+  [
+    "機構職責",
+    "Agency responsibilities"
+  ],
+  [
+    "。廣電與網路視聽服務監管。",
+    ". Regulation of broadcasting and online audiovisual services."
+  ],
+  [
+    "同一則停水消息，三種查法",
+    "One Water Outage, Three Ways to Investigate"
+  ],
+  [
+    "內容農場怎麼吸引流量？「全校停水三天」是真的嗎？誰要求地方新聞撤下報導？",
+    "How does a content farm attract clicks? Is the campus losing water for three days? Who asked the local news outlet to pull a story?"
+  ],
+  [
+    "以下為教學模擬，校名、貼文及紀錄皆為虛構。青河大學總務處上午 8 點公告，週五下午 2 至 4 點只有圖書館暫停供水，宿舍照常。當天，學生先後看到三份材料。",
+    "In this classroom simulation, the university, posts, and records are fictional. At 8 a.m., Qinghe University’s facilities office announces that only the library will lose water on Friday from 2 to 4 p.m. The dorms will have normal service. Students see three items that day."
+  ],
+  [
+    "甲　廣告網站的聳動標題",
+    "A. A sensational headline on an ad-supported site"
+  ],
+  [
+    "查內容農場的線索",
+    "Look for signs of a content farm"
+  ],
+  [
+    "「大學突發停水！你的宿舍也會中招？」頁面有多個廣告，沒有作者署名。同站另外三篇也用近似標題和段落，改的只有校名。點進正文，卻看不到停水時間或原始公告。",
+    "“Campus water suddenly cut off! Will your dorm be next?” The page carries several ads and gives no author’s name. Three other articles on the site use nearly identical headlines and paragraphs, with only the university’s name changed. The article gives neither the outage time nor a link to the original notice."
+  ],
+  [
+    "乙　班群轉傳的停水圖卡",
+    "B. A water-outage graphic shared in the class chat"
+  ],
+  [
+    "查核疑似偽訊息",
+    "Fact-check possible misinformation"
+  ],
+  [
+    "圖卡寫「全校停水三天，宿舍也停水」，沒有附原始連結。把圖卡的說法與總務處公告逐項對照，會發現停水範圍和時間都對不上。",
+    "The graphic says, “Water will be off for three days across campus, including in the dorms.” It links to no source. Compare its claims with the facilities notice. The area affected and the duration both differ."
+  ],
+  [
+    "丙　從地方新聞網站消失的報導",
+    "C. A story that disappeared from a local news site"
+  ],
+  [
+    "查誰要求下架",
+    "Find out who asked for the story to be removed"
+  ],
+  [
+    "地方記者報導「圖書館停水公告太晚，讀者到場才知道」。上午 10 點報導可以開啟，下午 3 點原網址失效。編輯提供一封可核對的市府新聞處來信，信中指名該篇報導並要求下架。編採紀錄也記下收信後下架的時間。",
+    "A local reporter writes, “The library’s outage notice came so late that visitors found out only when they arrived.” The story opens at 10 a.m., but the link stops working by 3 p.m. The editor provides an email that can be verified. The city press office names the article and asks for its removal. The newsroom log records when the outlet removed it after receiving the email."
+  ],
+  [
+    "哪一項證據能回答你的問題？",
+    "Which evidence answers your question?"
+  ],
+  [
+    "想查哪一件事？",
+    "What do you want to investigate?"
+  ],
+  [
+    "甲的網站是否靠大量改寫吸引流量？",
+    "Does A’s site reuse articles to draw clicks?"
+  ],
+  [
+    "乙說全校停水三天，真的嗎？",
+    "Is B right about a three-day campus-wide outage?"
+  ],
+  [
+    "丙是否因市府要求而下架？",
+    "Was C removed at the city’s request?"
+  ],
+  [
+    "你會先查哪份資料？",
+    "What would you check first?"
+  ],
+  [
+    "選擇一項",
+    "Choose one"
+  ],
+  [
+    "同站多篇文章與它們引用的來源",
+    "Other articles on the site and their sources"
+  ],
+  [
+    "總務處原始公告與後續更新",
+    "The facilities office’s original notice and updates"
+  ],
+  [
+    "市府來信與編採下架紀錄",
+    "The city’s email and the newsroom’s removal log"
+  ],
+  [
+    "檢查證據",
+    "Check the evidence"
+  ],
+  [
+    "查證提示",
+    "Investigation prompt"
+  ],
+  [
+    "先決定你要查的是網站怎麼生產文章、消息是真是假，還是誰要求下架。",
+    "Decide whether you are checking how the site produces its articles, whether a claim is true, or who asked for a story to be removed."
+  ],
+  [
+    "三種查法的解析",
+    "How to investigate each case"
+  ],
+  [
+    "甲　內容農場。",
+    "A. Content farm."
+  ],
+  [
+    "比較同站多篇文章的段落、署名與來源，比只看標題或廣告更能判斷有沒有大量套版、靠點擊賺流量的做法。個別文章是否正確，仍要逐篇查證。",
+    "Compare the wording, bylines, and sources across several articles on the same site. This gives you more evidence of a template-driven hunt for clicks than a headline or ads alone. Each article’s accuracy still needs to be checked on its own."
+  ],
+  [
+    "乙　偽訊息查核。",
+    "B. Misinformation check."
+  ],
+  [
+    "模擬情境中，總務處最新公告只通知圖書館停水兩小時，宿舍照常。圖卡把時間延長、範圍擴大。公告能核對說法的真假，製作者是否故意誤導還需要其他證據。",
+    "In the simulation, the latest facilities notice says the water will be off in the library for two hours and the dorms will have normal service. The graphic exaggerates the duration and area affected. The notice can establish whether the claim is false. Intent to mislead requires separate evidence."
+  ],
+  [
+    "丙　新聞控制。",
+    "C. News control."
+  ],
+  [
+    "原網址失效只顯示報導不再能從該網址開啟。把市府來信指名的報導與編採紀錄對上，才能判斷這次下架與外部要求有關。",
+    "A broken link shows that the story is no longer accessible at that address. Match the article named in the city’s email with the newsroom’s log to establish whether the removal followed an outside request."
+  ],
+  [
+    "延伸討論：如果甲的網站也轉貼乙的圖卡，要各查哪份資料，才能判斷網站如何運作、圖卡內容是否屬實？",
+    "Suppose A’s website reposts B’s graphic. What would you check to learn how the site operates? What would you check to verify the graphic?"
+  ]
+]
+</script>
 <script>
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
@@ -619,57 +1599,109 @@ document.querySelector('.skip').addEventListener('click', e => {
 const start = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
 select(start > -1 ? start : 0, false);
 
-/* ── 以下三段行為沿用舊版，未更動 ───────────────────────────── */
+/* 案例配對、試題與組織路徑的互動回饋 */
 const comparison = document.querySelector('#compare-form');
 const caseTitle = document.querySelector('#case-status');
 const caseAnswer = document.querySelector('#case-answer');
-const pairFeedback = {
-  coordination: {
-    AB: ['配對適合', '甲、乙批評同一件事，乙多了共同陳情訊息且連結失效。可進一步查平台通知、作者是否自行刪除，以及其他相近貼文的處置。'],
-    BC: ['兩項條件一起變了', '乙、丙的內容和連結狀態都有差別。若要聚焦集體行動訊息，甲、乙是較直接的比較。'],
-    AC: ['再換一組', '甲、丙都沒有共同陳情訊息，且仍可直連。這組較適合比較可見性。']
+const casePrompt = [caseTitle.textContent, caseAnswer.textContent];
+const caseTasks = {
+  farm: {
+    answer: 'site',
+    result: [
+      '比對同站文章，看看是否反覆使用近似的標題、段落與來源。單看廣告或一則聳動標題，還不能判斷網站如何生產內容。',
+      'Compare articles on the site for repeated headlines, paragraphs, and sources. Ads or one sensational headline alone cannot show how the site produces content.'
+    ],
+    question: ['這一題要找網站大量改寫文章的線索。', 'This question asks whether the site repackages articles in bulk.']
   },
-  visibility: {
-    AB: ['再換一組', '乙的連結已失效。這組會同時比較內容可用性與可見性。'],
-    BC: ['兩項條件一起變了', '乙、丙雖然都搜尋不到，但連結狀態也不同。可改選都能直連的甲、丙。'],
-    AC: ['配對適合', '甲、丙都可直連，差別在搜尋結果。可比較不同帳號、時間與搜尋入口，確認可見性是否真的改變。']
+  claim: {
+    answer: 'notice',
+    result: [
+      '查停水時間、地點和宿舍供水。模擬公告只說圖書館停水兩小時，圖卡卻說全校停水三天。這份比對可以指出圖卡哪裡有誤。',
+      'Check the time, location, and dorm service. The simulated notice says only the library will lose water for two hours. The graphic claims three days across campus. Comparing the two shows what the graphic gets wrong.'
+    ],
+    question: ['這一題要查圖卡說的停水範圍、時間和宿舍供水。', 'This question asks whether the graphic gets the affected area, duration, and dorm service right.']
+  },
+  control: {
+    answer: 'record',
+    result: [
+      '核對市府來信指名的報導，再對照編採紀錄的下架時間。兩份資料合起來，才能把市府要求連到這次下架。',
+      'Match the article named in the city’s email to the removal time in the newsroom log. Together, the records connect the city’s request to this removal.'
+    ],
+    question: ['這一題要查有沒有人要求下架這篇報導，以及誰執行了要求。', 'This question asks who requested the story’s removal and who carried it out.']
   }
 };
+const caseEvidence = {
+  site: ['同站文章能用來比較網站怎麼產製內容。', 'Other articles can tell you how the site produces content.'],
+  notice: ['總務處公告能用來查停水公告的內容和更新。', 'The facilities notice can tell you what outage was announced and whether the details changed.'],
+  record: ['來信與編採紀錄能用來追查撤稿是誰要求的。', 'The email and newsroom log can help identify who asked for the story to be removed.']
+};
+let caseResult = null;
+
+function renderComparison() {
+  if (!caseResult) {
+    [caseTitle.textContent, caseAnswer.textContent] = casePrompt.map(translate);
+    return;
+  }
+  const [target, evidence] = caseResult;
+  const task = caseTasks[target];
+  if (evidence === task.answer) {
+    caseTitle.textContent = local('這項證據適合', 'This evidence fits');
+    caseAnswer.textContent = local(...task.result);
+    return;
+  }
+  caseTitle.textContent = local('再選一項', 'Try another source');
+  caseAnswer.textContent = local(...caseEvidence[evidence]) + local('', ' ') + local(...task.question);
+}
 comparison.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(comparison);
-  [caseTitle.textContent, caseAnswer.textContent] = pairFeedback[data.get('target')][data.get('pair')];
+  const target = data.get('target');
+  const evidence = data.get('evidence');
+  if (!Object.hasOwn(caseTasks, target) || !Object.hasOwn(caseEvidence, evidence)) return;
+  caseResult = [target, evidence];
+  renderComparison();
 });
 comparison.addEventListener('change', event => {
-  if (event.target.id === 'target') comparison.elements.pair.value = '';
-  caseTitle.textContent = '比較提示';
-  caseAnswer.textContent = '先確認兩則貼文相同的部分，再看哪一項差異最接近你的問題。';
+  if (event.target.id === 'target') comparison.elements.evidence.value = '';
+  caseResult = null;
+  renderComparison();
 });
 
 const quiz = document.querySelector('#quiz-form');
 const questions = [...quiz.querySelectorAll('fieldset')];
 const score = document.querySelector('#score');
+let submittedAnswers = null;
 function clearGrade() {
+  submittedAnswers = null;
   score.textContent = '';
   questions.forEach(q => { q.querySelector('.feedback').hidden = true; });
 }
-quiz.addEventListener('submit', event => {
-  event.preventDefault();
-  const answers = new FormData(quiz);
+function renderGrade() {
+  if (!submittedAnswers) return;
   let correct = 0;
   questions.forEach(question => {
     const name = question.querySelector('input').name;
-    const result = answers.get(name) === question.dataset.answer;
+    const result = submittedAnswers.get(name) === question.dataset.answer;
     const feedback = question.querySelector('.feedback');
     const label = [...question.querySelectorAll('input')]
       .find(i => i.value === question.dataset.answer).parentElement.textContent.trim();
     if (result) correct += 1;
     feedback.dataset.result = result ? 'correct' : 'wrong';
-    feedback.textContent = (result ? '答對了。' : '本題答案是「' + label + '」。') + question.dataset.explanation;
+    const verdict = result ? local('答對了。', 'Correct. ') : local('本題答案是「' + label + '」。', 'Correct answer: ' + label);
+    const spacing = !result && language === 'en' ? (/[.!?]$/.test(verdict) ? ' ' : '. ') : '';
+    feedback.textContent = verdict + spacing + translate(question.dataset.explanation);
     feedback.hidden = false;
   });
-  const head = correct === questions.length ? '五題全中。' : '得分 ' + correct + ' / ' + questions.length + '。';
-  score.textContent = head + '這五題檢查的是能不能把現象、機制與證據分開，不是檢查記得多少名詞；解析在各題下方。';
+  const head = correct === questions.length
+    ? local('五題全中。', 'All five answers are correct. ')
+    : local('得分 ' + correct + ' / ' + questions.length + '。', 'Score: ' + correct + ' / ' + questions.length + '. ');
+  score.textContent = head + local('這五題檢查的是能不能把現象、機制與證據分開，不是檢查記得多少名詞；解析在各題下方。',
+    'These questions ask you to distinguish what happened, how it might have happened, and what evidence supports the explanation. See the feedback below each question.');
+}
+quiz.addEventListener('submit', event => {
+  event.preventDefault();
+  submittedAnswers = new FormData(quiz);
+  renderGrade();
 });
 quiz.addEventListener('change', clearGrade);
 quiz.addEventListener('reset', clearGrade);
@@ -685,14 +1717,78 @@ const orgText = {
   online: ['網路新聞與平台', '分析網路新聞許可或社群平台處置，先看中央與地方網信部門的法定職責，再檢查平台的處置紀錄。規則制定、監督與單次執行需要不同證據。'],
   broadcast: ['廣電與視聽', '分析廣播電視和網路視聽，先看廣電總局的行業監管，再辨認實際製播單位。涉及同一服務的新聞與視聽部分，可同時核對網信和廣電規範。']
 };
+const englishOrgText = {
+  press: ['Publicity and publishing', 'For news gathering or publishing credentials, first check how the CPC Central Committee Publicity Department and the National Press and Publication Administration share a public-facing identity for these functions. Then identify the organization that produced the content. Online news licensing follows separate cyberspace rules.'],
+  online: ['Online news and platforms', 'For online news licenses or social media moderation, identify the statutory responsibilities of central and local cyberspace authorities. Then check the platform’s records. Rulemaking, oversight, and enforcement in a particular case call for different evidence.'],
+  broadcast: ['Broadcasting and audiovisual services', 'For broadcasting and online audiovisual services, begin with the National Radio and Television Administration’s regulatory responsibilities. Then identify the organization that produced or aired the content. If a service offers both news and audiovisual content, check both sets of regulations.']
+};
+let currentOrgRoute = 'all';
+
+function renderOrgFeedback() {
+  [orgTitle.textContent, orgFeedback.textContent] = language === 'en' && currentOrgRoute !== 'all'
+    ? englishOrgText[currentOrgRoute]
+    : orgText[currentOrgRoute].map(translate);
+}
+
 function selectOrgRoute(key) {
   if (!Object.hasOwn(orgText, key)) return;
   orgButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.orgFilter === key)));
   orgRoutes.forEach(r => { r.dataset.active = String(r.dataset.orgRoute === key); });
-  [orgTitle.textContent, orgFeedback.textContent] = orgText[key];
+  currentOrgRoute = key;
+  renderOrgFeedback();
 }
 orgControls.hidden = false;
 orgButtons.forEach(b => b.addEventListener('click', () => selectOrgRoute(b.dataset.orgFilter)));
+
+const english = new Map(JSON.parse(document.querySelector('#english-copy').textContent));
+const languageButtons = [...document.querySelectorAll('[data-language]')];
+const languageControl = document.querySelector('.language-control');
+let language = 'zh-Hant-TW';
+
+function translate(text) {
+  if (language !== 'en') return text;
+  const key = text.trim();
+  let replacement = english.get(key);
+  if (replacement === undefined && key === '。') replacement = '.';
+  if (replacement === undefined && key.startsWith('〈') && key.endsWith('〉')) {
+    replacement = '“' + key.slice(1, -1) + '”';
+  }
+  return replacement === undefined ? text : text.replace(key, () => replacement);
+}
+
+function local(zh, en) {
+  return language === 'en' ? en : zh;
+}
+
+// Save source wording once. The same controls and form fields stay mounted.
+const staticText = [];
+const textWalker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+while (textWalker.nextNode()) {
+  const node = textWalker.currentNode;
+  const parent = node.parentElement;
+  if (!parent || parent.closest('style, script, .language-control, #case-status, #case-answer, #org-title, #org-feedback')) continue;
+  const key = node.data.trim();
+  if (english.has(key) || key === '。' || /^〈[^〉]+〉$/.test(key)) staticText.push([node, node.data]);
+}
+const staticAttributes = [...document.querySelectorAll('[aria-label], [placeholder]')]
+  .filter(element => !languageControl.contains(element))
+  .flatMap(element => ['aria-label', 'placeholder']
+    .filter(attribute => element.hasAttribute(attribute))
+    .map(attribute => [element, attribute, element.getAttribute(attribute)]));
+
+function setLanguage(next) {
+  language = next;
+  document.documentElement.lang = next;
+  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === next)));
+  languageControl.setAttribute('aria-label', local('講義語言', 'Handout language'));
+  staticText.forEach(([node, original]) => { node.data = translate(original); });
+  staticAttributes.forEach(([element, attribute, original]) => element.setAttribute(attribute, translate(original)));
+  renderComparison();
+  renderGrade();
+  renderOrgFeedback();
+}
+languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+languageControl.hidden = false;
 </script>
 </body>
 </html>
