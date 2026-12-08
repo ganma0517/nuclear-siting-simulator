@@ -545,7 +545,7 @@ function moveChapter(step) {
 }
 
 function gestureExcluded(target) {
-  return Boolean(target.closest('a, button, input, select, textarea, label, summary, .table-scroll'));
+  return Boolean(target?.closest?.('a, button, input, select, textarea, label, summary, .table-scroll, [contenteditable]:not([contenteditable="false"])'));
 }
 
 let swipe = null;
@@ -594,6 +594,17 @@ chapterContent.addEventListener('wheel', event => {
     wheelTurned = true;
   }
 }, {passive: false});
+
+window.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+      event.shiftKey ||
+      gestureExcluded(event.target)) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (moveChapter(event.key === 'ArrowRight' ? 1 : -1)) {
+    event.preventDefault();
+    panels[current].focus({preventScroll: true});
+  }
+});
 
 window.addEventListener('hashchange', () => {
   const i = tabs.findIndex(t => t.getAttribute('aria-controls') === 'p-' + location.hash.slice(1));
